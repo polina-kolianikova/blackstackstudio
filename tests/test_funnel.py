@@ -1,3 +1,4 @@
+import json
 import re
 import unittest
 from pathlib import Path
@@ -24,6 +25,22 @@ class FunnelTests(unittest.TestCase):
                     self.assertFalse(link.has_attr("data-tg-link"))
                     self.assertTrue(link.has_attr("data-bot-link"))
                 self.assertEqual(len(page.select('script[src^="/js/site.js?"]')), 1)
+
+    def test_new_services_have_direct_contact_and_preserve_bot_routing(self):
+        landings = json.loads((ROOT / "seo/landing-pages.json").read_text(encoding="utf-8"))
+        for landing in landings:
+            for lang in ("ru", "en"):
+                prefix = "" if lang == "ru" else f"{lang}/"
+                route = f'{prefix}services/{landing["slug"]}/index.html'
+                page = BeautifulSoup((ROOT / route).read_text(encoding="utf-8"), "html.parser")
+                with self.subTest(route=route):
+                    self.assertIsNotNone(page.select_one('main .cta[href="https://t.me/blackstack_manager2"]'))
+                    for place in ("hero", "contact"):
+                        link = page.select_one(f'[data-bot-link="{place}"]')
+                        payload = parse_qs(urlsplit(link["href"]).query)["start"][0]
+                        self.assertEqual(payload, f'web_{lang}_{landing["parent"]}_{landing["slug"]}_{place}')
+                        self.assertLessEqual(len(payload), 64)
+                        self.assertEqual(link["data-bot-route"], landing["parent"])
 
     def test_design_and_video_use_distinct_sources(self):
         for route, source in (("design", "design"), ("montage", "video")):

@@ -37,9 +37,9 @@
     const url = new URL(root.location.href);
     const requested = url.searchParams.get("lang");
     if (supported(requested)) remember(requested);
-    // Explicit localized URLs remain shareable. Negotiate only the common home address.
+    // Keep the canonical Russian home stable for visitors without an explicit preference.
     if (url.pathname === "/" || url.pathname === "/index.html") {
-        const language = supported(requested) ? requested : savedLanguage() || browserLanguage(root.navigator.languages?.length ? root.navigator.languages : [root.navigator.language]);
+        const language = supported(requested) ? requested : savedLanguage() || "ru";
         if (language !== "ru") {
             url.pathname = localizedPath(url.pathname, language);
             root.location.replace(url.href);

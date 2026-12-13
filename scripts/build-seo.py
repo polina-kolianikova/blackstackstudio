@@ -13,6 +13,15 @@ ORIGIN = "https://blackstackstudio.com"
 LANGS = ("ru", "en", "uk", "ka")
 LOCALES = {"ru": "ru_RU", "en": "en_US", "uk": "uk_UA", "ka": "ka_GE"}
 SERVICES = json.loads((ROOT / "seo/services.json").read_text(encoding="utf-8"))
+LANDINGS = json.loads((ROOT / "seo/landing-pages.json").read_text(encoding="utf-8"))
+CASES = json.loads((ROOT / "seo/case-studies.json").read_text(encoding="utf-8"))
+MANAGER = "https://t.me/blackstack_manager2"
+COMMERCIAL = {
+    "ru": ("Разработка сайтов и ПО", "Написать в Telegram", "Оставить заявку в боте", "Услуги разработки", "Примеры работ", "Вопросы и ответы"),
+    "en": ("Websites and software development", "Message us on Telegram", "Use the enquiry bot", "Development services", "Selected work", "Common questions"),
+    "uk": ("Розробка сайтів і ПЗ", "Написати в Telegram", "Залишити заявку в боті", "Послуги розробки", "Наші проєкти", "Запитання й відповіді"),
+    "ka": ("ვებსაიტებისა და პროგრამების შექმნა", "მოგვწერეთ Telegram-ში", "განაცხადი ბოტში", "დეველოპმენტის სერვისები", "ჩვენი პროექტები", "კითხვები და პასუხები"),
+}
 I18N = json.loads(subprocess.check_output(
     ["node", "-e", "process.stdout.write(JSON.stringify(require('./js/i18n.js')))"],
     cwd=ROOT, encoding="utf-8",
@@ -52,7 +61,7 @@ COPY = {
         "privacy": "კონფიდენციალურობა (რუსულად)", "terms": "მუშაობის პირობები (რუსულად)",
     },
     "ru": {
-        "title": "Разработка сайтов, ПО и AI-автоматизация | BlackStack Studio",
+        "title": "Разработка сайтов, Telegram-ботов и ПО | BlackStack Studio",
         "description": "BlackStack Studio: разработка сайтов и приложений, Telegram-боты, AI-агенты и автоматизация бизнеса. Дизайн, интеграции, запуск и поддержка проектов.",
         "home": "Главная", "services": "Услуги", "scope": "Какие задачи решаем",
         "delivery": "Как проходит работа", "estimate": "Стоимость, сроки и начало работы",
@@ -62,7 +71,7 @@ COPY = {
         "privacy": "Конфиденциальность", "terms": "Условия работы",
     },
     "en": {
-        "title": "Web Development, Custom Software & AI | BlackStack Studio",
+        "title": "Website and Software Development | BlackStack Studio",
         "description": "BlackStack Studio builds websites, applications, Telegram bots and AI automation. Design, API integrations, launch and support for your business.",
         "home": "Home", "services": "Services", "scope": "What we build",
         "delivery": "How the work happens", "estimate": "Cost, timing and getting started",
@@ -106,21 +115,21 @@ def localized_route(lang, route):
     return ("" if lang == "ru" else f"/{lang}") + route
 
 
-def language_menu(lang, route):
+def language_menu(lang, route, languages=LANGS):
     names = {"ru": "Русский", "en": "English", "uk": "Українська", "ka": "ქართული"}
     labels = {"ru": "Выбрать язык", "en": "Choose language", "uk": "Обрати мову", "ka": "ენის არჩევა"}
     links = "".join(f'<a data-language="{code}" href="{localized_route(code, route)}" hreflang="{code}" lang="{code}"'
-                    f'{" aria-current=\"page\"" if code == lang else ""}>{names[code]}</a>' for code in LANGS)
+                    f'{" aria-current=\"page\"" if code == lang else ""}>{names[code]}</a>' for code in languages)
     return soup_of(f'''<details class="language-menu" data-ui="language"><summary aria-label="{lang.upper()}, {labels[lang]}">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg>
 <span>{lang.upper()}</span><svg class="language-chevron" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 4 4 4 4-4"/></svg>
 </summary><nav aria-label="{labels[lang]}">{links}</nav></details>''').details
 
 
-def language_assets(soup, lang, route):
+def language_assets(soup, lang, route, languages=LANGS):
     for old in soup.select('.language-menu, script[src^="/js/language.js"], script[src^="/js/privacy.js"], link[href^="/css/privacy.css"], link[href^="/assets/fonts/legacy.css"], link[href^="/css/language.css"], link[href="/assets/fonts/georgian.css"], link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]'):
         old.decompose()
-    menu = language_menu(lang, route)
+    menu = language_menu(lang, route, languages)
     old = soup.select_one("#langSwitch") or soup.select_one('.service-nav nav[aria-label="Language"]')
     if old:
         old.replace_with(menu)
@@ -128,7 +137,7 @@ def language_assets(soup, lang, route):
         header = soup.select_one(".design-nav, .terms-nav, .privacy-nav, .case-nav, .legal-nav")
         if header:
             header.append(menu)
-    soup.head.insert(0, tag(soup, "script", src="/js/language.js?v=privacy20261127"))
+    soup.head.insert(0, tag(soup, "script", src="/js/language.js?v=seo20261213"))
     soup.head.insert(0, tag(soup, "script", src="/js/privacy.js?v=20261127"))
     soup.head.append(tag(soup, "link", rel="stylesheet", href="/css/privacy.css?v=20261127b"))
     if not soup.select_one('link[href^="/assets/fonts/legacy.css"]'):
@@ -151,7 +160,7 @@ def language_assets(soup, lang, route):
         if path in {'/js/site.js', '/js/i18n.js', '/js/i18n-ka.js', '/js/video-runtime.js', '/js/video-page.js', '/js/spiral-integration.js', '/js/three-scene.js'}:
             script['src'] = path + '?v=privacy20261127'
         if path == '/js/site.js':
-            script['src'] = path + '?v=privacy20261127b'
+            script['src'] = path + '?v=seo20261213'
     for link in soup.select('link[href]'):
         if link["href"].split("?")[0] == "/css/spiral-integration.css":
             link["href"] = "/css/spiral-integration.css?v=spiral20261119"
@@ -165,7 +174,7 @@ def language_assets(soup, lang, route):
             for attribute in ('data-i18n', 'data-i18n-attr'):
                 link.attrs.pop(attribute, None)
             continue
-        if href.startswith(("/design/", "/montage/", "/services/")):
+        if href.startswith(("/design/", "/montage/", "/services/", "/cases/")):
             link["href"] = localized_route(lang, href)
         elif href == "/" or href.startswith("/#"):
             link["href"] = localized_route(lang, href)
@@ -214,8 +223,8 @@ def portfolio_page(lang, route, source):
                 raise ValueError(f'Missing {lang} video translation: {key}')
             element.string = VIDEO_I18N[lang][key]
     titles = {
-        "ru": ("Дизайн | BlackStack Studio", "Видео | BlackStack Studio"),
-        "en": ("Design | BlackStack Studio", "Video Editing | BlackStack Studio"),
+        "ru": ("Веб-дизайн и графический дизайн | BlackStack Studio", "Видеомонтаж для бизнеса | BlackStack Studio"),
+        "en": ("Web and Graphic Design | BlackStack Studio", "Video Editing for Business | BlackStack Studio"),
         "uk": ("Дизайн-портфоліо | BlackStack Studio", "Відеомонтаж | BlackStack Studio"),
         "ka": ("დიზაინი | BlackStack Studio", "ვიდეომონტაჟი | BlackStack Studio"),
     }
@@ -320,8 +329,31 @@ def metadata(soup, lang, path, title, description, alternates=None, service=None
     head.append(script)
 
 
-def alternatives(slug=""):
-    return {**{lang: path_for(lang, slug) for lang in LANGS}, "x-default": path_for("ru", slug)}
+def alternatives(route="/", languages=LANGS):
+    return {**{lang: localized_route(lang, route) for lang in languages}, "x-default": route}
+
+
+def published_languages(item):
+    return tuple(lang for lang in LANGS if lang in item)
+
+
+def linked_item(url, label):
+    return f'<li><a href="{url}">{escape(label)}</a></li>'
+
+
+def home_services(lang):
+    _, _, _, label, work, _ = COMMERCIAL[lang]
+    groups = []
+    for service in SERVICES:
+        url = path_for("ru", service["slug"])
+        links = "".join(linked_item(path_for("ru", item["slug"]), item[lang]["title"])
+                        for item in LANDINGS if item["parent"] == service["slug"] and lang in item)
+        details = f"<ul>{links}</ul>" if links else ""
+        groups.append(f'<div class="home-services__group"><h3><a href="{url}">{escape(service[lang]["title"])}</a></h3>{details}</div>')
+    cases = "".join(linked_item(f'/cases/{item["slug"]}/', item[lang]["title"]) for item in CASES if lang in item)
+    proof = f'<div class="home-services__work"><h3>{escape(work)}</h3><ul>{cases}</ul></div>' if cases else ""
+    return soup_of(f'<section class="home-services" id="services"><h2>{escape(label)}</h2>'
+                   f'<div class="home-services__list">{"".join(groups)}</div>{proof}</section>').section
 
 
 def home(lang):
@@ -336,6 +368,14 @@ def home(lang):
         if el.get("data-i18n-attr"):
             el[el["data-i18n-attr"]] = I18N[lang][key]
     soup.select_one("#typewriter").string = I18N[lang]["hero.typed"]
+    title, direct, _, label, _, _ = COMMERCIAL[lang]
+    soup.h1.string = title
+    for link in soup.select('a[href="#services"]'):
+        (link.span or link).string = label
+    for link in soup.select('.home-direct'):
+        link.span.string = direct
+        link["aria-label"] = direct
+    soup.select_one('#hero').insert_after(home_services(lang))
     projects = soup.select_one('#projects')
     if projects:
         projects.clear()
@@ -424,40 +464,76 @@ def home(lang):
     soup.find("link", href=re.compile(r"/css/style\.css"))["href"] = "/css/style.css?v=seo2"
     metadata(soup, lang, path_for(lang), COPY[lang]["title"], COPY[lang]["description"], alternatives())
     language_assets(soup, lang, "/")
+    soup.head.append(tag(soup, "link", rel="stylesheet", href="/css/home-services.css?v=20261213"))
     write(path_for(lang).lstrip("/") + "index.html", str(soup))
 
 
-def service_page(lang, service):
-    content = service[lang]
+def commercial_page(lang, page, *, is_case=False):
+    content = page[lang]
     ui = COPY[lang]
-    path = path_for(lang, service["slug"])
-    langs = " ".join(f'<a href="{path_for(code, service["slug"])}" hreflang="{code}" lang="{code}"'
-                     f'{" aria-current=\"page\"" if code == lang else ""}>{code.upper()}</a>' for code in LANGS)
-    points = "".join(f"<li>{escape(point)}</li>" for point in content["scope"])
-    related = "".join(f'<li><a href="{path_for(lang, other["slug"])}">{escape(other[lang]["title"])}</a></li>'
-                      for other in SERVICES if other != service)
-    sections = "".join(f'<section><h2>{escape(ui[key])}</h2><p>{escape(content[key])}</p></section>'
-                       for key in ("delivery", "estimate", "proof"))
-    soup = soup_of(f'''<!DOCTYPE html>
-<html lang="{lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    _, direct, bot, _, proof_label, faq_label = COMMERCIAL[lang]
+    languages = published_languages(page)
+    slug = page["slug"]
+    route = f'/cases/{slug}/' if is_case else path_for("ru", slug)
+    path = localized_route(lang, route)
+    group = page.get("parent", slug)
+    parent = next(item for item in SERVICES if item["slug"] == group)
+    parent_link = (f'<a href="{path_for("ru", group)}">{escape(parent[lang]["title"])}</a>'
+                   if "parent" in page else escape(ui["services"]))
+
+    def section(title, text):
+        return f'<section><h2>{escape(title)}</h2><p>{escape(text)}</p></section>'
+
+    def actions(position):
+        origin = f'{slug}_{position}' if "parent" in page else position
+        bot_url = f'https://t.me/blackstackstudio_bot?start=web_{lang}_{group}_{origin}'
+        return (f'<div class="service-actions"><a class="cta" data-tg-link href="{MANAGER}">{escape(direct)} ↗</a>'
+                f'<a data-bot-link="{position}" data-bot-route="{group}" data-bot-position="{origin}" href="{bot_url}">{escape(bot)}</a></div>')
+
+    if is_case:
+        primary = f'<a href="{page["url"]}" target="_blank" rel="noopener noreferrer">{escape(content["visit"])} ↗</a>'
+        if page.get("image"):
+            primary += f'<img class="case-image" src="{page["image"]}" alt="{escape(content["alt"])}" loading="lazy" decoding="async">'
+        sections = "".join(section(title, text) for title, text in content["sections"])
+        related = [item for item in LANDINGS if item.get("case") == slug and lang in item]
+    else:
+        primary = actions("hero")
+        points = "".join(f"<li>{escape(point)}</li>" for point in content["scope"])
+        sections = f'<section><h2>{ui["scope"]}</h2><ul>{points}</ul></section>'
+        sections += "".join(section(ui[key], content[key]) for key in ("delivery", "estimate", "proof") if content.get(key))
+        proof = next((item for item in CASES if lang in item and
+                      (item["slug"] == page.get("case") or ("parent" not in page and item["parent"] == slug))), None)
+        if proof:
+            sections += (f'<section><h2>{escape(proof_label)}</h2><p>{escape(proof[lang]["intro"])}</p>'
+                         f'<a href="/cases/{proof["slug"]}/">{escape(proof[lang]["title"])}</a></section>')
+        if content.get("faq"):
+            answers = "".join(f'<div><h3>{escape(q)}</h3><p>{escape(a)}</p></div>' for q, a in content["faq"])
+            sections += f'<section class="service-faq"><h2>{escape(faq_label)}</h2>{answers}</section>'
+        related = [item for item in LANDINGS if item["parent"] == group and item != page and lang in item]
+        related += [item for item in SERVICES if item != page]
+    links = "".join(linked_item(path_for("ru", item["slug"]), item[lang]["title"]) for item in related)
+    if not is_case:
+        links += linked_item("/design/", ui["design"])
+    contact = f'<a class="cta" href="{MANAGER}">{escape(direct)} ↗</a>' if is_case else actions("contact")
+    soup = soup_of(f"""<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808"><link rel="icon" href="/assets/logo.png" type="image/png">
-<link rel="stylesheet" href="/css/services.css?v=1"></head><body>
+<link rel="stylesheet" href="/assets/fonts/onest.css"><link rel="stylesheet" href="/css/services.css?v=20261213"></head><body>
 <header class="service-nav"><a class="brand" href="{path_for(lang)}">BlackStack Studio</a>
-<nav aria-label="Language">{langs}</nav></header>
-<main><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{path_for(lang)}">{ui["home"]}</a> / {ui["services"]}</nav>
+<a class="service-nav__services" href="{path_for(lang)}#services">{ui["services"]}</a><nav aria-label="Language"></nav></header>
+<main><nav class="breadcrumb" aria-label="{ui["services"]}"><a href="{path_for(lang)}">{ui["home"]}</a> / {parent_link}</nav>
 <h1>{escape(content["title"])}</h1><p class="intro">{escape(content["intro"])}</p>
-<a class="cta" data-bot-link="hero" href="https://t.me/blackstackstudio_bot?start=web_{lang}_{service["slug"]}_hero">{ui["cta"]} →</a>
-<section><h2>{ui["scope"]}</h2><ul>{points}</ul></section>{sections}
-<section><h2>{ui["related"]}</h2><ul>{related}<li><a href="/design/">{ui["design"]}</a></li></ul></section>
-<section class="contact"><h2>{ui["contact"]}</h2><p>{ui["note"]}</p>
-<a class="cta" data-bot-link="contact" href="https://t.me/blackstackstudio_bot?start=web_{lang}_{service["slug"]}_contact">{ui["cta"]} · Telegram</a>
+{primary}{sections}
+<section><h2>{ui["related"]}</h2><ul>{links}</ul></section>
+<section class="contact"><h2>{ui["contact"]}</h2><p>{ui["note"]}</p>{contact}
 <a class="email" href="mailto:blackstackst@gmail.com">blackstackst@gmail.com</a></section></main>
-<footer><a href="{path_for(lang)}">BlackStack Studio</a><a href="/privacy.html">{ui["privacy"]}</a>
-<a href="/terms.html">{ui["terms"]}</a></footer>
-<script defer src="/js/site.js?v=instagram1"></script></body></html>''')
-    metadata(soup, lang, path, content["title"] + " | BlackStack Studio", content["description"], alternatives(service["slug"]), content)
-    language_assets(soup, lang, f'/services/{service["slug"]}/')
+<footer><a href="{path_for(lang)}">BlackStack Studio</a></footer>
+<script defer src="/js/site.js"></script></body></html>""")
+    metadata(soup, lang, path, content["title"] + " | BlackStack Studio", content["description"],
+             alternatives(route, languages), None if is_case else content)
+    language_assets(soup, lang, route, languages)
     write(path.lstrip("/") + "index.html", str(soup))
+    return path
 
 
 def legal_page(lang, kind):
@@ -490,9 +566,12 @@ def main():
     for lang in LANGS:
         home(lang)
         paths.append(path_for(lang))
-        for service in SERVICES:
-            service_page(lang, service)
-            paths.append(path_for(lang, service["slug"]))
+        for service in [*SERVICES, *LANDINGS]:
+            if lang in service:
+                paths.append(commercial_page(lang, service))
+        for case in CASES:
+            if lang in case:
+                paths.append(commercial_page(lang, case, is_case=True))
     for route in ("/design/", "/montage/"):
         template_path = ROOT / ("seo/" + route.strip("/") + ".html")
         source = template_path.read_text(encoding="utf-8")

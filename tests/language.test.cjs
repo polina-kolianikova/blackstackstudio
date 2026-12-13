@@ -31,9 +31,11 @@ test('regional browser preferences select the first supported language', () => {
   assert.equal(api.browserLanguage(['hy-AM', 'tr']), 'en');
   assert.equal(api.browserLanguage([]), 'en');
 });
-test('first visit uses browser language and keeps query and fragment', () => {
-  assert.equal(visit({url:'https://blackstackstudio.com/?utm_source=instagram#contact'}).redirected,
-    'https://blackstackstudio.com/ka/?utm_source=instagram#contact');
+test('first visit stays on the canonical Russian URL until a language is chosen', () => {
+  const url = 'https://blackstackstudio.com/?utm_source=instagram#contact';
+  assert.equal(visit({url}).redirected, undefined);
+  assert.equal(visit({url:url.replace('#', '&lang=ka#')}).redirected,
+    'https://blackstackstudio.com/ka/?utm_source=instagram&lang=ka#contact');
 });
 test('saved Russian overrides a Georgian browser on later visits', () => {
   assert.equal(visit({saved:'ru'}).redirected, undefined);
@@ -52,8 +54,8 @@ test('explicit localized URLs never redirect or overwrite the visitor preference
   }
 });
 test('invalid or unavailable storage cannot break negotiation', () => {
-  assert.equal(visit({saved:'invalid'}).redirected, 'https://blackstackstudio.com/ka/');
-  assert.equal(visit({blocked:true}).redirected, 'https://blackstackstudio.com/ka/');
+  assert.equal(visit({saved:'invalid'}).redirected, undefined);
+  assert.equal(visit({blocked:true}).redirected, undefined);
   assert.equal(visit({blocked:true,url:'https://blackstackstudio.com/?lang=ru'}).redirected, undefined);
 });
 test('explicit fallback choice is saved when possible and prevents a redirect loop', () => {
@@ -68,7 +70,7 @@ test('switching language preserves the equivalent route', () => {
   assert.equal(api.localizedPath('/index.html','ka'), '/ka/');
 });
 test('language preferences are not read or written without permission', () => {
-  assert.equal(visit({saved:'ru',consent:false}).redirected,'https://blackstackstudio.com/ka/');
+  assert.equal(visit({saved:'ru',consent:false}).redirected,undefined);
   const explicit=visit({url:'https://blackstackstudio.com/?lang=ru',consent:false});
   assert.equal(explicit.redirected,undefined);
   assert.equal(explicit.storage.has(api.storageKey),false);

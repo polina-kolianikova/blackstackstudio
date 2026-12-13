@@ -25,7 +25,7 @@ class SeoTests(unittest.TestCase):
         cls.pages = {url: BeautifulSoup(file_for(url).read_text(encoding="utf-8"), "html.parser") for url in cls.urls}
 
     def test_sitemap_and_robots(self):
-        self.assertEqual(len(self.urls), 36)
+        self.assertEqual(len(self.urls), 56)
         self.assertEqual(len(set(self.urls)), len(self.urls))
         self.assertIn("Sitemap: " + ORIGIN + "/sitemap.xml", (ROOT / "robots.txt").read_text())
         self.assertNotIn("Disallow: /", (ROOT / "robots.txt").read_text())
@@ -65,17 +65,18 @@ class SeoTests(unittest.TestCase):
                 continue
             with self.subTest(url=url):
                 alternates = {link["hreflang"]: link["href"] for link in links}
-                self.assertEqual(set(alternates), {"ru", "en", "uk", "ka", "x-default"})
+                languages = {"ru", "en"} if len(alternates) == 3 else {"ru", "en", "uk", "ka"}
+                self.assertEqual(set(alternates), languages | {"x-default"})
                 self.assertEqual(alternates[page.html["lang"]], url)
                 self.assertEqual(alternates["x-default"], alternates["ru"])
-                for language in ("ru", "en", "uk", "ka"):
+                for language in languages:
                     other = self.pages[alternates[language]]
                     self.assertEqual(other.html["lang"], language)
                     self.assertEqual({el["hreflang"]: el["href"] for el in other.select("link[hreflang]")}, alternates)
                     anchors = other.select(f'a[hreflang="{language}"]')
                     self.assertTrue(any(urljoin(alternates[language], a["href"]) == alternates[language] for a in anchors))
                 portfolio = any(section in urlsplit(url).path for section in ("/design/", "/montage/"))
-                self.assertGreater(len(page.body.get_text(" ", strip=True)), 500 if portfolio else 1000)
+                self.assertGreater(len(page.body.get_text(" ", strip=True)), 500 if portfolio or "/cases/" in url else 1000)
                 if page.html["lang"] == "en":
                     for project in page.select('[data-project-title]'):
                         project.string = 'Project name'
@@ -119,7 +120,8 @@ class SeoTests(unittest.TestCase):
                 menus = page.select('.language-menu')
                 self.assertEqual(len(menus), 1)
                 links = menus[0].select('a[data-language]')
-                self.assertEqual({link['data-language'] for link in links}, {'ru', 'en', 'uk', 'ka'})
+                supported = {link["hreflang"] for link in page.select("link[hreflang]")} - {"x-default"}
+                self.assertEqual({link["data-language"] for link in links}, supported)
                 self.assertEqual(len(menus[0].select('a[aria-current="page"]')), 1)
                 alternates = {link['hreflang']: link['href'] for link in page.select('link[hreflang]')}
                 for link in links:

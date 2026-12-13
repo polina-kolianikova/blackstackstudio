@@ -9,7 +9,7 @@
       "scope": ["Лендинги и сайты компаний с адаптацией под телефон, понятной структурой и формами заявок.", "Интернет-магазины: каталог, корзина, оформление заказа и подключение нужных внешних сервисов.", "Личные кабинеты, рабочие панели и веб-приложения с ролями пользователей и данными из API.", "Интеграции с CRM, платёжными системами и аналитикой, перенос или исправление существующего сайта."],
       "delivery": "На старте определяем страницы, пользовательские сценарии и интеграции. Затем согласуем структуру, делаем интерфейс и разработку, проверяем формы и основные сценарии на компьютере и телефоне. В состав сдачи включаем исходный код и инструкции по запуску. Хостинг, платные сервисы и дальнейшую поддержку обсуждаем отдельно.",
       "estimate": "Стоимость и срок зависят от числа страниц, готовности текстов и дизайна, сложности кабинета и внешних интеграций. Для оценки пришлите описание задачи, ссылку на текущий сайт, примеры и желаемую дату запуска. Если всё ещё на уровне идеи, начнём с определения первого полезного объёма.",
-      "proof": "Примеры интерфейсов, айдентики и визуальных материалов доступны в портфолио дизайна. На главной описана наша работа над веб-частью событийного проекта RED’S GO."
+      "proof": "Если нужен сайт с нуля, начните со списка услуг или товаров и главного действия, которое посетитель должен выполнить. Если сайт уже работает, пришлите ссылку и опишите, что мешает получать заявки или развивать проект."
     },
     "en": {
       "title": "Website and web application development",
@@ -18,7 +18,7 @@
       "scope": ["Landing pages and company websites with responsive layouts, clear navigation and enquiry forms.", "Online stores with a catalogue, cart, checkout and the external services your operation needs.", "Customer portals, dashboards and web applications with user roles and API connections.", "CRM, payment and analytics integrations, website migrations and fixes to existing projects."],
       "delivery": "We start by defining the pages, user journeys and integrations. Then we agree on the structure, design and build the interface, and check forms and key workflows on desktop and mobile. Delivery includes source code and instructions for running the project. Hosting, paid services and ongoing support are scoped separately.",
       "estimate": "Cost and timing depend on the page count, the availability of copy and designs, account features and external integrations. Send your brief, current website, references and preferred launch date. If you only have an idea, we’ll help define a useful first release before estimating the implementation.",
-      "proof": "Our design portfolio includes interfaces, brand identities and visual work. The home page also describes our contribution to the web component of the RED’S GO event project."
+      "proof": "For a new site, start with your services or products and what a visitor should be able to do. If the site is already live, send the link and describe what makes it difficult to use or update."
     },
     "uk": {
       "title": "Розробка сайтів і вебзастосунків",
@@ -27,7 +27,7 @@
       "scope": ["Лендинги та сайти компаній з адаптацією під телефон, зрозумілою структурою та формами заявок.", "Інтернет-магазини: каталог, кошик, оформлення замовлення та підключення потрібних зовнішніх сервісів.", "Особисті кабінети, робочі панелі та вебзастосунки з ролями користувачів і даними з API.", "Інтеграції з CRM, платіжними системами й аналітикою, перенесення та виправлення наявних сайтів."],
       "delivery": "Спочатку визначаємо сторінки, користувацькі сценарії та інтеграції. Потім погоджуємо структуру, робимо інтерфейс і розробку, перевіряємо форми та основні сценарії на комп’ютері й телефоні. Передаємо вихідний код та інструкції із запуску. Хостинг, платні сервіси й подальшу підтримку обговорюємо окремо.",
       "estimate": "Вартість і строк залежать від кількості сторінок, готовності текстів і дизайну, складності кабінету та зовнішніх інтеграцій. Для оцінки надішліть опис завдання, посилання на поточний сайт, приклади та бажану дату запуску. Якщо є лише ідея, почнемо з визначення першого корисного обсягу.",
-      "proof": "Приклади інтерфейсів, айдентики та візуальних матеріалів є в портфоліо дизайну. На головній описана наша робота над вебчастиною подієвого проєкту RED’S GO."
+      "proof": "Для нового сайту надішліть список послуг або товарів і опишіть, що має зробити відвідувач. Якщо сайт уже працює, додайте посилання й поясніть, що заважає йому приймати заявки або розвиватися."
     }
   },
   {

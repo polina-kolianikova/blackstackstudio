@@ -1,0 +1,95 @@
+[
+  {
+    "slug": "js-english",
+    "parent": "web-development",
+    "image": "/spiral/media/jsenglish.webp",
+    "url": "https://jsenglish.co.uk/",
+    "ru": {
+      "title": "JS English: сайт школы английского",
+      "description": "Кейс BlackStack Studio: разработка сайта JS English под ключ. Сайт школы английского с информацией об обучении и способом связаться со школой.",
+      "intro": "JS English нужен был сайт, на который можно отправить человека, интересующегося обучением, и дать ему возможность обратиться в школу. BlackStack Studio выполнила веб-часть под ключ.",
+      "sections": [
+        [
+          "Задача",
+          "Собрать понятный сайт для школы английского. Посетителю важно узнать, чем занимается школа, посмотреть информацию об обучении и понять, как связаться."
+        ],
+        [
+          "Что сделали",
+          "Собрали структуру и интерфейс, разработали страницы и адаптировали под телефон. На сайте есть общий путь от знакомства со школой к обращению."
+        ],
+        [
+          "Результат",
+          "Сайт опубликован на домене jsenglish.co.uk. По ссылке ниже можно посмотреть работу вживую."
+        ]
+      ],
+      "visit": "Открыть сайт JS English",
+      "alt": "Сайт школы JS English"
+    },
+    "en": {
+      "title": "JS English school website",
+      "description": "BlackStack Studio delivered the JS English school website end to end, with information about learning English and a way to contact the school.",
+      "intro": "JS English needed a site it could share with potential students, where they could learn about the school and get in touch. BlackStack Studio delivered the website end to end.",
+      "sections": [
+        [
+          "The brief",
+          "Give an English school a clear site visitors can use to understand what it offers and how to make contact."
+        ],
+        [
+          "What we built",
+          "We developed the site structure, interface and mobile layouts, with a clear path from learning about the school to making contact."
+        ],
+        [
+          "The result",
+          "The site is published at jsenglish.co.uk. Follow the link to explore the live work."
+        ]
+      ],
+      "visit": "Visit JS English",
+      "alt": "The JS English school website"
+    }
+  },
+  {
+    "slug": "website-enquiry-bot",
+    "parent": "automation-ai",
+    "url": "https://t.me/blackstackstudio_bot",
+    "ru": {
+      "title": "Бот BlackStack для заявок с сайта",
+      "description": "Кейс автоматизации заявок: Telegram-бот BlackStack Studio принимает описание проекта, пересылает карточку менеджерам и фиксирует ответственного.",
+      "intro": "Собственный бот BlackStack помогает посетителю сайта описать проект и передаёт команде карточку с задачей и контактом. Один из менеджеров может взять заявку в работу.",
+      "sections": [
+        [
+          "Задача",
+          "Принимать обращения с сайта в Telegram, сохранять детали в одном месте и показывать команде, кто отвечает за новый запрос."
+        ],
+        [
+          "Что сделали",
+          "Связали кнопки сайта с конкретными входами в бот. Реализовали пошаговую заявку, обработку голосовых сообщений, сохранение черновика и карточки с выбором ответственного."
+        ],
+        [
+          "Что работает",
+          "Менеджеры получают по своей копии карточки. Получателя можно назначить из Telegram. История заявки и очередь доставки сохраняются на сервере, поэтому перезапуск сервиса не стирает новое обращение."
+        ]
+      ],
+      "visit": "Открыть бот BlackStack"
+    },
+    "en": {
+      "title": "BlackStack website enquiry bot",
+      "description": "A BlackStack Studio automation case: a Telegram bot collects project enquiries, delivers the details to managers and records who takes ownership.",
+      "intro": "BlackStack uses its own Telegram bot to collect a project description and contact details from a site visitor. It sends a card to the team and a manager can take ownership.",
+      "sections": [
+        [
+          "The brief",
+          "Accept website enquiries in Telegram, keep project details together and let the team see who is responsible for a request."
+        ],
+        [
+          "What we built",
+          "Website buttons open the relevant entry point. The bot supports a guided enquiry, voice messages, saved drafts and manager cards with ownership controls."
+        ],
+        [
+          "What runs today",
+          "Each manager receives their own copy of the card. The team can assign the enquiry in Telegram. Enquiry history and the delivery queue persist on the server across restarts."
+        ]
+      ],
+      "visit": "Open the BlackStack bot"
+    }
+  }
+]

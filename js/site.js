@@ -70,7 +70,7 @@ function decorateInternalLinks(attribution) {
     });
 }
 
-function enquiryUrl(source = "contact") {
+function enquiryUrl(source = "contact", botRoute, botPosition) {
     if (instagramAttribution()) return `https://t.me/${SITE.bot}?start=${INSTAGRAM_SOURCE}`;
     if (source === 'instagram') source = 'contact';
     const lang = ["ru", "en", "uk", "ka"].includes(document.documentElement.lang)
@@ -79,7 +79,7 @@ function enquiryUrl(source = "contact") {
         ? window.location.pathname.split("/services/")[1].split("/")[0]
         : window.location.pathname.includes("/design/") ? "design"
         : window.location.pathname.includes("/montage/") ? "video" : "home";
-    const payload = `web_${lang}_${route}_${source}`.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
+    const payload = `web_${lang}_${botRoute || route}_${botPosition || source}`.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
     return `https://t.me/${SITE.bot}?start=${payload}`;
 }
 
@@ -101,7 +101,7 @@ function initSiteLinks() {
         a.rel = "noopener noreferrer";
     });
     document.querySelectorAll("[data-bot-link]").forEach((a) => {
-        a.href = enquiryUrl(a.dataset.botLink || "contact");
+        a.href = enquiryUrl(a.dataset.botLink || "contact", a.dataset.botRoute, a.dataset.botPosition);
         a.target = "_blank";
         a.rel = "noopener noreferrer";
     });
