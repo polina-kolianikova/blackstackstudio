@@ -26,7 +26,20 @@ class FunnelTests(unittest.TestCase):
                     self.assertTrue(link.has_attr("data-bot-link"))
                 self.assertEqual(len(page.select('script[src^="/js/site.js?"]')), 1)
 
-    def test_new_services_have_direct_contact_and_preserve_bot_routing(self):
+    def test_home_keeps_original_hero_and_one_crawlable_project_showcase(self):
+        projects = json.loads((ROOT / "spiral/cases.json").read_text(encoding="utf-8"))
+        for prefix in ("", "en/", "uk/", "ka/"):
+            with self.subTest(locale=prefix):
+                page = BeautifulSoup((ROOT / (prefix + "index.html")).read_text(encoding="utf-8"), "html.parser")
+                self.assertEqual(page.select_one("#hero h1").get_text(" ", strip=True), "BlackStack Studio")
+                self.assertIsNone(page.select_one("#hero .home-actions"))
+                self.assertIsNotNone(page.select_one(".nav__cta[data-bot-link='nav']"))
+                self.assertIn("blackstackstudio_bot", page.select_one(".nav__cta")["href"])
+                self.assertEqual([link["href"] for link in page.select("#projects a[data-project-title]")],
+                                 [item["url"] for item in projects])
+                self.assertFalse(page.select("#services a[href*='/cases/']"))
+
+    def test_new_services_use_bot_as_primary_contact(self):
         landings = json.loads((ROOT / "seo/landing-pages.json").read_text(encoding="utf-8"))
         for landing in landings:
             for lang in ("ru", "en"):
@@ -34,7 +47,9 @@ class FunnelTests(unittest.TestCase):
                 route = f'{prefix}services/{landing["slug"]}/index.html'
                 page = BeautifulSoup((ROOT / route).read_text(encoding="utf-8"), "html.parser")
                 with self.subTest(route=route):
-                    self.assertIsNotNone(page.select_one('main .cta[href="https://t.me/blackstack_manager2"]'))
+                    self.assertIsNotNone(page.select_one('main .cta[data-bot-link="hero"]'))
+                    self.assertIsNotNone(page.select_one('.service-contact-links a[href="https://t.me/blackstack_manager2"]'))
+                    self.assertIsNone(page.select_one('.cta[href="https://t.me/blackstack_manager2"]'))
                     for place in ("hero", "contact"):
                         link = page.select_one(f'[data-bot-link="{place}"]')
                         payload = parse_qs(urlsplit(link["href"]).query)["start"][0]

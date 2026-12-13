@@ -2,19 +2,18 @@
   {
     "slug": "corporate-websites",
     "parent": "web-development",
-    "case": "js-english",
     "ru": {
       "title": "Разработка корпоративных сайтов",
       "description": "Корпоративный сайт под ключ с каталогом услуг, кейсами, формами и редактированием контента. BlackStack Studio спроектирует и запустит сайт компании.",
-      "intro": "Сайт компании, где клиент может выбрать услугу, посмотреть вашу работу и оставить заявку. Подходит для запуска с нуля и для замены сайта, который сложно обновлять.",
+      "intro": "У компании меняются услуги, цены, команда и контакты. Собираем сайт, который можно обновлять самим. У каждой услуги своя страница. С неё клиент может посмотреть проекты и отправить заявку.",
       "scope": [
         "Страницы под каждую ключевую услугу, портфолио и контакты. Структура строится по тому, как покупатели ищут и сравнивают подрядчиков.",
         "Адаптивный интерфейс, формы с подтверждением отправки, подключение нужных языков и аналитики.",
         "Редактирование услуг, контактов и кейсов через CMS, если контент ведёт ваша команда.",
         "При замене сайта составляем карту старых адресов и переносим страницы с ценным трафиком."
       ],
-      "delivery": "Сначала собираем структуру и показываем её на примере одной услуги. После согласования разрабатываем общий шаблон и наполняем страницы. До запуска проверяем мобильную версию, формы и адреса.",
-      "estimate": "Оценка зависит от количества уникальных шаблонов, языков, готовности материалов, CMS и внешних систем. Для первого расчёта достаточно списка услуг и ссылки на старый сайт, если он есть.",
+      "delivery": "Обычно начинаем с одной услуги. Берём реальные вопросы клиентов и собираем страницу, по которой можно понять, кому подходит работа и что потребуется для оценки. Потом на этом же принципе делаем остальные разделы.",
+      "estimate": "Пришлите список услуг, языки, примеры материалов и ссылку на старый сайт. Если есть тексты и фотографии, учтём их. Переезд, редактирование через CMS и подключение формы считаем по отдельности, чтобы было видно, откуда взялась сумма.",
       "faq": [
         [
           "Можно начать с небольшого сайта?",
@@ -24,20 +23,21 @@
           "Кто сможет менять тексты?",
           "Настраиваем редактор под типы контента, которые вы обновляете. Доступ и инструкция передаются вместе с сайтом."
         ]
-      ]
+      ],
+      "proof": "При переезде собираем список адресов, по которым люди уже приходят на сайт. Новые страницы связываем со старыми. После публикации проверяем переходы, формы и письма, чтобы заявки продолжали доходить."
     },
     "en": {
       "title": "Corporate website development",
       "description": "Custom company websites with service pages, case studies, lead forms and content editing. Website design, build and launch by BlackStack Studio.",
-      "intro": "Give potential customers a clear way to find the right service, see your work and get in touch. We build new company websites and replace sites that are hard to maintain.",
+      "intro": "Your services, prices and team will change. We build a site your team can update. Each service gets a page where customers can see relevant work and send an enquiry.",
       "scope": [
         "Service, portfolio and contact pages organised around how customers look for a supplier.",
         "Responsive layouts, forms with clear confirmation, language versions and analytics as needed.",
         "A CMS shaped around the content your team actually edits, such as services, contacts and case studies.",
         "An old-to-new URL map when replacing a website with existing search traffic."
       ],
-      "delivery": "We agree on the structure by working through one representative service page, then build the shared templates and content. Before launch we check mobile layouts, forms and URLs.",
-      "estimate": "Cost depends on the number of unique templates and languages, whether content is ready, and any CMS or integration work. A service list and the current site are enough for an initial estimate.",
+      "delivery": "We usually start with one service and the questions your customers already ask. Once that page makes sense, we use the same approach to build the rest of the site.",
+      "estimate": "Send your service list, languages, any copy or photos and the current site if you have one. We'll price the migration, content editing and form connections separately so you can see what's involved.",
       "faq": [
         [
           "Can we launch just the essential pages?",
@@ -47,25 +47,25 @@
           "Can our team update it?",
           "We set up editing for the content you update regularly and hand over access and instructions."
         ]
-      ]
+      ],
+      "proof": "During a migration we map the pages people already visit, set up the new destinations and check that links, forms and email still work after launch."
     }
   },
   {
     "slug": "landing-pages",
     "parent": "web-development",
-    "case": "js-english",
     "ru": {
       "title": "Разработка лендингов",
       "description": "Разработка лендинга под услугу, запуск или рекламу. Структура, дизайн, мобильная версия, форма заявки и настройка аналитики.",
-      "intro": "Одностраничный сайт под одно предложение: запуск услуги, набор на курс или рекламную кампанию. Посетитель понимает, что получит, и может оставить заявку с телефона.",
+      "intro": "Лендинг для услуги, курса, продукта или рекламы. На одной странице объясняем, что человек получит, что нужно для заказа и куда нажать, чтобы записаться, купить или задать вопрос.",
       "scope": [
         "Структура под конкретную аудиторию и действие: заявка, запись, покупка или переход в чат.",
         "Оффер, описание услуги, условия, ответы на вопросы, примеры и форма. Используем материалы и доказательства, которые есть у бизнеса.",
         "Подключение нужного канала заявок и событий аналитики, чтобы сравнивать кампании по результату.",
         "Добавление цены, даты или ссылки на оплату, которую команда сможет обновлять после запуска."
       ],
-      "delivery": "Сначала согласуем основное предложение и порядок блоков. Затем собираем дизайн, верстаем и проверяем, что заявка доходит до ответственного сотрудника.",
-      "estimate": "На оценку влияют готовность текста и визуалов, интеграции и количество вариантов. Пришлите продукт, источник трафика и желаемое действие на странице.",
+      "delivery": "Покажите, откуда человек попадёт на страницу. Для посетителя из рекламы важны конкретное предложение и способ сразу откликнуться. Если лендинг разошлют знакомым, он должен объяснять услугу даже тем, кто никогда о вас не слышал.",
+      "estimate": "Для оценки нужны предложение, источник трафика и одно главное действие. Учтём готовность текстов и макетов, оплату, CRM и число версий страницы.",
       "faq": [
         [
           "Можно подключить уже готовый дизайн?",
@@ -75,20 +75,21 @@
           "Какие события можно отслеживать?",
           "Например, отправку формы, клик по контакту или переход к оплате. Выбираем события под цель кампании."
         ]
-      ]
+      ],
+      "proof": "Если лендинг уже работает, можно разобрать и переделать один участок. Например, показать условия до формы, убрать лишние поля или отправлять заявку прямо в рабочий чат."
     },
     "en": {
       "title": "Landing page development",
       "description": "Custom landing pages for a service, product launch or campaign, including responsive design, lead forms and conversion tracking.",
-      "intro": "A focused one-page site for a product launch, course enrolment or campaign. Give visitors the information they need to act and a clear way to do it from their phone.",
+      "intro": "A landing page for a service, course, product or campaign. It explains what someone gets, what they need to know before ordering and where to book, buy or ask a question.",
       "scope": [
         "Page structure for one audience and one action: enquire, book, buy or start a chat.",
         "An offer, scope, terms, examples, answers and a contact form, using the proof your business can supply.",
         "Lead routing and the conversion events you need to compare campaign results.",
         "Editable prices, dates or payment links when the team expects to update them after launch."
       ],
-      "delivery": "We agree on the lead offer and page structure, then design, build and test the page. Before launch we check that an enquiry reaches the right person.",
-      "estimate": "The estimate depends on whether copy and images are ready, the required integrations and any campaign variants. Send the product details, traffic source and the action you want visitors to take.",
+      "delivery": "Show us where visitors come from. An ad needs a page that follows through on the offer. A link that's shared around has to make sense to someone who hasn't heard of you.",
+      "estimate": "For an estimate, send the offer, traffic source and the one action you want people to take. We'll account for existing copy and design, payments, CRM and any campaign variants.",
       "faq": [
         [
           "Can you build from an existing design?",
@@ -98,7 +99,8 @@
           "What can we measure?",
           "Form submissions, contact clicks and payment links are common examples. We choose events according to the campaign goal."
         ]
-      ]
+      ],
+      "proof": "If the page is already live, we can work on one part of it. For example, put the terms above the form, remove unnecessary fields or route enquiries to the team's chat."
     }
   },
   {
@@ -107,15 +109,15 @@
     "ru": {
       "title": "Разработка интернет-магазинов",
       "description": "Создание интернет-магазина на заказ: каталог, корзина, оформление заказа, оплата и интеграция с учётом. Запуск и передача доступа.",
-      "intro": "Интернет-магазин, где покупатель может найти товар и оформить заказ, а команда видит остатки и понимает, что нужно собрать и отправить.",
+      "intro": "Собираем магазин, в котором покупатель может найти нужный товар, увидеть доступные варианты и оформить заказ. Команда получает данные, нужные для сборки, доставки или самовывоза.",
       "scope": [
         "Каталог с разделами, фильтрами и карточками товаров. Структуру подбираем по ассортименту и способу выбора.",
         "Корзина и оформление заказа с нужными способами доставки, оплаты или самовывоза.",
         "Синхронизация остатков и заказов через доступные API, импорт товаров и роли сотрудников.",
         "При переезде магазина переносим карточки и адреса с учётом SEO, затем проверяем каталог и цепочку заказа."
       ],
-      "delivery": "Разбираем один заказ целиком, от поиска товара до возврата или отмены. На этом маршруте определяем, где нужна интеграция и какие исключения должна видеть команда.",
-      "estimate": "Оценка зависит от числа товаров и вариантов, качества исходных данных, требований к оплате и доставки. Для начала пришлите пример каталога и список сервисов, которыми уже пользуетесь.",
+      "delivery": "Первым разбираем один настоящий заказ. Смотрим, где хранится остаток, кто подтверждает оплату, где появляется доставка и что делать, если товар закончился после заказа.",
+      "estimate": "Для оценки нужны пример каталога и правила магазина. Сколько вариантов у товара, как считают доставку, принимает ли сайт оплату и где ведётся учёт. Десяток товаров с ручным обновлением и большой каталог с обменом через API требуют разной работы.",
       "faq": [
         [
           "Можно подключить существующую систему учёта?",
@@ -125,20 +127,21 @@
           "Можно запустить каталог до подключения оплаты?",
           "Да. Как первый этап каталог может принимать заявки на заказ, если этот сценарий подходит вашим покупателям."
         ]
-      ]
+      ],
+      "proof": "Если ассортимент пока хранится в таблице, проверим данные на нескольких товарах. Станет видно, чего не хватает для импорта, вариантов, фотографий и фильтров."
     },
     "en": {
       "title": "Ecommerce website development",
       "description": "Custom ecommerce development for product catalogues, checkout, payments and inventory integration. Store launches and migrations by BlackStack Studio.",
-      "intro": "An online store where customers can find and order products and your team can see what is in stock, ready to pack or still waiting for payment.",
+      "intro": "We build stores where customers can find a product, choose a variant and check out. Your team gets the details needed to pack an order and handle delivery or pickup.",
       "scope": [
         "Category, filter and product layouts built around how people compare your catalogue.",
         "Cart and checkout with the payment, delivery and pickup options relevant to the store.",
         "Stock updates, order transfers, catalogue imports and staff roles using the interfaces your systems provide.",
         "Product and URL migration, with catalogue and checkout checks before the new store goes live."
       ],
-      "delivery": "We map one order from product discovery to fulfilment, cancellation or return. That shows where integrations are needed and which exceptions need to reach staff.",
-      "estimate": "The estimate depends on catalogue size and variants, source data, payments and delivery. A sample export and a list of the systems you use are a good starting point.",
+      "delivery": "We start by following one real order. Where does stock live? Who confirms payment? How is the delivery booked? What happens if the item runs out after the order comes in?",
+      "estimate": "Send a sample catalogue and your rules for variants, delivery, payment and stock. A small catalogue with manual updates takes different work from a large store that syncs through an API.",
       "faq": [
         [
           "Can you connect our existing inventory system?",
@@ -148,7 +151,8 @@
           "Can we launch the catalogue before payment is integrated?",
           "Yes. A catalogue can accept order enquiries during the first phase if that suits the buying process."
         ]
-      ]
+      ],
+      "proof": "If products currently live in a spreadsheet, we test an import on a few of them. That shows which data is missing for variants, photos and filters."
     }
   },
   {
@@ -157,15 +161,15 @@
     "ru": {
       "title": "Доработка и поддержка сайтов",
       "description": "Доработка существующего сайта: исправление ошибок и форм, новые функции, интеграции, ускорение и сопровождение после релиза.",
-      "intro": "Подключаемся к работающему сайту, когда надо починить ошибку, добавить функцию или восстановить контроль над обновлениями.",
+      "intro": "Сайт уже работает, но форма перестала отправлять заявки, корзина ломается на телефоне или нужно добавить функцию. Можем взять одну правку, подключиться к текущему проекту или разобрать накопившиеся ошибки.",
       "scope": [
         "Разбираем ошибки форм, оформления заказа, личного кабинета и обмена данными с другими сервисами.",
         "Меняем интерфейс, добавляем страницы и подключаем API, если текущий код позволяет развивать сайт.",
         "Проверяем проблемы скорости на проблемных страницах и устраняем причины, которые можно воспроизвести.",
         "Готовим резервную копию или план отката для изменений, затрагивающих данные, оплату или доступ."
       ],
-      "delivery": "Начинаем с ссылки, описания ошибки и сценария воспроизведения. После технического разбора согласуем, что будет исправлено и как это проверить. Изменение проверяем отдельно перед выпуском.",
-      "estimate": "Если задача изолирована, оцениваем её после знакомства с кодом. Если симптомы затрагивают несколько систем, начинаем с ограниченной диагностики и списка подтверждённых причин.",
+      "delivery": "Пришлите страницу, что нажать и что происходит. Для плавающей ошибки пригодятся время, устройство и скриншот. Смотрим код, размещение и журналы только после согласования доступа.",
+      "estimate": "Если причина понятна, оценим исправление сразу. Если проблема тянется через форму, сервер, почту и CRM, сначала определим, на каком участке она возникает. После этого можно оценить работу без предположений.",
       "faq": [
         [
           "Можно заказать одну правку?",
@@ -175,20 +179,21 @@
           "Сможете продолжить после другого подрядчика?",
           "Сначала проверим доступ к исходникам, размещению и данным. По результату скажем, что можно выполнить в текущей системе."
         ]
-      ]
+      ],
+      "proof": "Перед выпуском повторяем исходный сценарий и проверяем то, что могло задеть изменение. Например, после правки формы убеждаемся, что уведомление приходит, поля читаются, а повторный клик не создаёт две заявки."
     },
     "en": {
       "title": "Website maintenance and fixes",
       "description": "Fix, extend and maintain an existing website. Repair broken forms and checkout, improve performance or add features and API integrations.",
-      "intro": "We work on websites that are already live when a bug needs fixing, a feature needs adding or releases have become difficult to manage.",
+      "intro": "Your site's running, but the form stopped sending enquiries, checkout breaks on a phone or there's a feature to add. We can handle one fix, join an existing project or work through a list of bugs.",
       "scope": [
         "Investigate broken forms, checkout, account screens and data passing between services.",
         "Update the interface, add pages and connect APIs on the existing codebase where feasible.",
         "Measure slow pages and address the bottlenecks we can reproduce.",
         "Plan a backup or rollback for changes that affect data, payments or access."
       ],
-      "delivery": "Send the URL, what you expected and how to reproduce the problem. After reviewing the site, we agree on the work and how to verify it. We check the change separately before releasing it.",
-      "estimate": "An isolated fix can be estimated after a look at the code. If multiple systems are involved, we start with a bounded investigation and the causes we can confirm.",
+      "delivery": "Send the page, the steps and what you saw. For an intermittent issue, the time, device and a screenshot help. We look at code, hosting and logs once access is agreed.",
+      "estimate": "If the cause is clear, we can estimate the fix. If the issue crosses the form, server, email and CRM, we first find where it fails and then quote the work.",
       "faq": [
         [
           "Can I order a one-off fix?",
@@ -198,25 +203,25 @@
           "Can you take over from another developer?",
           "We first check access to source code, hosting and data, then explain what can be done on the existing site."
         ]
-      ]
+      ],
+      "proof": "Before release we replay the original scenario and check what else the change could affect. After fixing a form, for example, we check that notifications arrive, fields are readable and a second click doesn't produce another enquiry."
     }
   },
   {
     "slug": "telegram-bots",
     "parent": "automation-ai",
-    "case": "website-enquiry-bot",
     "ru": {
       "title": "Разработка Telegram-ботов",
       "description": "Разработка Telegram-ботов для бизнеса под ключ: приём заявок, запись, уведомления, передача данных в CRM и подключение к вашим сервисам.",
-      "intro": "Разрабатываем Telegram-ботов для заявок, записи и рабочих процессов. Бот выполняет согласованный сценарий и передаёт людям обращения, которые требуют ответа.",
+      "intro": "Пишем Telegram-ботов, которые принимают заявки, записывают на услуги, отвечают по статусу заказа или помогают сотрудникам. Сначала решаем, что бот может сделать сам и когда передаёт разговор человеку.",
       "scope": [
         "Приём заявок из Telegram и с сайта. Бот уточняет детали и передаёт карточку менеджеру.",
         "Запись и перенос записи с напоминаниями, если расписание доступно через API.",
         "Уведомления о заказах и оплате. Статус берём из вашей системы, а ошибки доставки фиксируем.",
         "Языки, роли, история и обработка вложений. Объём зависит от конкретного сценария."
       ],
-      "delivery": "Покажите, как вы обрабатываете одно обращение сегодня. По этому примеру согласуем шаги, обработку ошибок и что получит менеджер. Перед запуском проверим сценарий с обеих сторон.",
-      "estimate": "Цена зависит от числа сценариев, интеграций и требований к хранению данных. Для оценки хватит одного примера обращения и списка сервисов. Размещение и платные подписки считаем отдельно.",
+      "delivery": "Описываем вместе один живой разговор. Что спросить, какая информация уже есть в вашей системе, что можно пропустить. Проверяем и обычный путь, и ситуации, когда человек возвращается позже, отправляет голосовое или меняет ответ.",
+      "estimate": "Цена зависит от числа сценариев, языков, интеграций и хранения данных. Для оценки хватит примера диалога и списка сервисов. Хостинг, платные подписки и расходы на модели обсуждаем отдельно.",
       "faq": [
         [
           "Может ли бот передавать заявки в CRM?",
@@ -226,20 +231,21 @@
           "Можно ли оставить живой контакт?",
           "Да. Для консультации можно дать прямой контакт менеджера, а боту поручить сбор данных и уведомления."
         ]
-      ]
+      ],
+      "proof": "Запись может идти в календарь, заявка в CRM, а уведомление в рабочий чат. Если у нужного сервиса нет API или доступ ограничен тарифом, выясняем это до разработки."
     },
     "en": {
       "title": "Custom Telegram bot development",
       "description": "Custom Telegram bots for business enquiries, bookings, reminders and CRM integration. BlackStack Studio builds, deploys and supports your workflow.",
-      "intro": "We build Telegram bots for enquiries, bookings and internal workflows. The bot handles the agreed steps and passes conversations that need a person to the right team.",
+      "intro": "We build Telegram bots that take enquiries, book appointments, answer order status questions or help staff. We work out what the bot can handle and when a person needs to take over.",
       "scope": [
         "Enquiries from Telegram or a website, with context collected into a card for staff.",
         "Booking, rescheduling and reminders if the calendar provides a suitable interface.",
         "Order and payment notifications driven by your system, with delivery problems recorded.",
         "Language options, user roles, message history and attachments where the workflow calls for them."
       ],
-      "delivery": "Show us how you deal with one enquiry or booking today. We map what the bot asks, what the team receives and how exceptions are handled, then test both sides of the flow.",
-      "estimate": "Cost depends on workflows, integrations and data storage. One example enquiry and the tools involved are enough to start. Hosting and paid subscriptions are quoted separately.",
+      "delivery": "We map one real conversation. What should the bot ask? Which details are already in your system? What can the customer skip? Then we test the normal path and things like coming back later, sending a voice note or changing an answer.",
+      "estimate": "An estimate depends on the workflows, languages, integrations and data storage. A sample conversation and a list of the tools involved are enough to start. We discuss hosting, subscriptions and model costs separately.",
       "faq": [
         [
           "Can the bot send leads to our CRM?",
@@ -249,25 +255,25 @@
           "Can customers still talk to a person?",
           "Yes. Keep a direct contact available for conversations and use the bot to collect information and send notifications."
         ]
-      ]
+      ],
+      "proof": "Bookings can go to a calendar, leads to a CRM and notifications to the team's chat. We check for API access and plan limits before building."
     }
   },
   {
     "slug": "lead-automation",
     "parent": "automation-ai",
-    "case": "website-enquiry-bot",
     "ru": {
       "title": "Автоматизация заявок с сайта",
       "description": "Интеграция заявок с сайта с Telegram, CRM и таблицами. Настройка уведомлений, передачи источника, ответственных и контроля доставки.",
-      "intro": "Связываем формы сайта, Telegram, CRM и таблицы. Новое обращение автоматически доходит до ответственного, а команда видит задачу, контакт и источник, если он был передан.",
+      "intro": "Если заявки сейчас приходят в разные формы, на почту и в личку, собираем их в один рабочий процесс. Менеджер получает контакт, страницу, текст обращения и метку кампании, когда сайт её передал.",
       "scope": [
         "Передача заявки с формы в CRM и уведомление нужного сотрудника или команды в Telegram.",
         "Запись страницы входа и согласованных меток источника, когда эти данные доступны.",
         "Правила назначения и обновления карточки, чтобы повторная отправка формы не создавала лишнюю сделку.",
         "Повтор доставки и фиксация ошибок. Проверяем, что отказ одного сервиса виден и заявку можно восстановить."
       ],
-      "delivery": "Берём один действующий источник и один маршрут обработки. Сверяем поля и правила назначения, проверяем обычную заявку, дубликат и недоступность CRM. После приёмки подключаем остальные точки входа.",
-      "estimate": "На оценку влияют число форм, систем и маршрутов. Покажите, откуда приходят заявки, что менеджеры делают вручную и в какой системе должен оставаться итог.",
+      "delivery": "Начинаем с одной формы и одного маршрута. Сверяем, что попадает в CRM, кого уведомлять и когда считать заявку повторной. Затем проверяем обычную отправку, дубль и отключение одной из систем.",
+      "estimate": "Пришлите список форм и сервисов и покажите, что команда сейчас переносит вручную. Цена зависит от числа маршрутов, правил распределения и качества доступа к данным.",
       "faq": [
         [
           "Можно связать форму с amoCRM или Битрикс24?",
@@ -277,20 +283,21 @@
           "Что произойдёт, если CRM недоступна?",
           "При наличии серверного приёма сохраняем заявку с признаками доставки, повторяем отправку и выводим ошибку для ответственного."
         ]
-      ]
+      ],
+      "proof": "Для заявок с сайта можно сделать запись на сервере до передачи в CRM. Если CRM временно недоступна, заявка остаётся в очереди. Команда видит, что ушло и где нужна ручная проверка."
     },
     "en": {
       "title": "Website lead automation",
       "description": "Connect your lead forms to Telegram, a CRM or spreadsheets. Route enquiries to the right person and keep track of their source and delivery.",
-      "intro": "Connect forms, Telegram, a CRM and spreadsheets so an enquiry gets to its owner with the project details, contact and available source data.",
+      "intro": "If leads arrive through forms, email and private messages, we can put them into one working process. A manager gets the contact details, source page, question and campaign tag when the site provides it.",
       "scope": [
         "Create or update a CRM record from your form and notify the responsible person or Telegram team.",
         "Capture the landing page and agreed source tags when that data is available.",
         "Assign ownership and handle repeat submissions without creating unnecessary duplicate deals.",
         "Record delivery errors and plan retries so an interruption in one service does not hide the enquiry."
       ],
-      "delivery": "Start with one real source and one routing path. We agree on fields and ownership, then test a normal submission, a duplicate and a CRM outage before adding more sources.",
-      "estimate": "The estimate depends on the number of forms, systems and routes. Tell us where enquiries arrive, what staff copy or check manually and where the final record should live.",
+      "delivery": "We start with one form and one route. We agree on CRM fields, who gets notified and what counts as a repeat. Then we test a regular submission, a duplicate and one system being unavailable.",
+      "estimate": "Send the list of forms and tools and show us what the team copies by hand. Cost depends on the number of routes, assignment rules and access to your data.",
       "faq": [
         [
           "Can you connect it to our CRM?",
@@ -300,7 +307,8 @@
           "What happens if the CRM is offline?",
           "With a server-side intake we can keep the enquiry, retry delivery and expose the failure to the person responsible."
         ]
-      ]
+      ],
+      "proof": "We can save a website enquiry before sending it to the CRM. If the CRM goes offline, the enquiry stays in the queue. Staff can see what went through and what needs a manual check."
     }
   },
   {
@@ -309,15 +317,15 @@
     "ru": {
       "title": "Разработка MVP на заказ",
       "description": "Разработка MVP для проверки продукта: прототип, ключевой сценарий, интеграции, тестирование и запуск первой рабочей версии.",
-      "intro": "Делаем первую рабочую версию продукта для конкретной проверки: смогут ли клиенты выполнить нужное действие и даст ли оно бизнесу результат.",
+      "intro": "Делаем первую рабочую версию продукта, которую можно дать пользователям. Например, сервис, где человек записывается, менеджер видит запись и может её перенести. Остальные функции добавляем по мере того, как они становятся нужны.",
       "scope": [
         "Фиксируем, для кого продукт и какое действие должно сработать в первом релизе.",
         "Выбираем обязательные экраны, роли, данные и интеграции. Для остального составляем список следующих этапов.",
         "Разрабатываем и тестируем продукт на реальных сценариях. Подключаем необходимые события для проверки гипотезы.",
         "Передаём исходники, доступы и инструкции к развёртыванию."
       ],
-      "delivery": "На старте фиксируем критерии приёмки. Например, клиент создаёт аккаунт и оформляет заказ, а менеджер видит и может обработать его. Дальше согласуем этапы и проверяем завершённые сценарии.",
-      "estimate": "Срок и цена зависят от ролей, внешних систем и требований к данным. Если объём пока неопределён, можно начать с технического разбора и оценки первого сценария.",
+      "delivery": "Сначала выбираем один сценарий и договариваемся, чем закончится проверка. Дальше решаем, какие роли, данные, экраны и сервисы нужны для этого сценария. Перед релизом проходим его с разных сторон.",
+      "estimate": "Для оценки нужны аудитория, цель первого запуска и инструменты, с которыми продукт должен работать. Если основной вопрос пока про интерфейс, можно сперва собрать прототип и проверить его на нескольких людях.",
       "faq": [
         [
           "Можно начать с прототипа?",
@@ -327,20 +335,21 @@
           "Можно развивать MVP после запуска?",
           "Да. Передаём доступы и исходный код. Развитие оцениваем после того, как увидим данные и отзывы первых пользователей."
         ]
-      ]
+      ],
+      "proof": "На сдаче передаём исходники и согласованные доступы. Для следующего этапа полезно сохранить обратную связь, частые ошибки и места, на которых пользователи останавливаются."
     },
     "en": {
       "title": "Custom MVP development",
       "description": "Build a working MVP to test a product idea. Scope the first workflow, integrate essential tools and launch a version customers can use.",
-      "intro": "We build a first working product around a specific question: can your users complete the most important task, and does that outcome support the business?",
+      "intro": "We build a first version you can put in front of users. For example, a customer can make a booking and a manager can see or reschedule it. Add the other features as you learn which ones people need.",
       "scope": [
         "Define the audience and the single workflow that must work in the first release.",
         "Select essential screens, roles, records and integrations. Record later requests separately.",
         "Build and test with real scenarios. Add the events needed to evaluate the assumption.",
         "Hand over source code, access and deployment instructions."
       ],
-      "delivery": "Define acceptance in observable terms. For example, a customer can place an order and a staff member can see and process it. We agree on build stages and check each complete workflow.",
-      "estimate": "The estimate depends on roles, integrations and data requirements. If scope is uncertain, start with a bounded discovery phase and an estimate for the first workflow.",
+      "delivery": "We start with one workflow and agree on how you'll know it works. Then we define the roles, records, screens and tools that workflow needs. Before launch we test it from both the customer and staff sides.",
+      "estimate": "For an estimate, tell us who's using it, what the first release must prove and which tools it needs. If you're still working out the interface, we can prototype it and check it with a few people first.",
       "faq": [
         [
           "Can we start with a prototype?",
@@ -350,7 +359,8 @@
           "Can we extend the MVP after launch?",
           "Yes. You receive the code and access. We can estimate further changes once there is feedback from the first users."
         ]
-      ]
+      ],
+      "proof": "We hand over the source and agreed access. Feedback, common errors and abandoned steps give you something concrete to work from when planning the next release."
     }
   },
   {
@@ -359,15 +369,15 @@
     "ru": {
       "title": "Разработка AI-ассистентов для бизнеса",
       "description": "Разработка AI-ассистента под ваш процесс: поиск по документам, черновики ответов, обработка обращений и интеграции с сервисами.",
-      "intro": "Встраиваем AI-ассистента туда, где команда работает с текстами: ищет ответы в документах, разбирает обращения или готовит черновики.",
+      "intro": "Собираем AI-ассистентов для работы с документами и обращениями. Например, сотрудник спрашивает про условия возврата и получает ответ со ссылкой на инструкцию. Или видит черновик ответа, который можно поправить и отправить.",
       "scope": [
         "Поиск по базе знаний со ссылками на источники, когда они есть в материалах.",
         "Классификация входящих обращений и черновики ответов с подтверждением человеком.",
         "Интеграция с рабочим чатом, формой сайта или CRM при наличии доступа.",
         "Оценка на примерах, обработка неизвестных вопросов и ограничения для действий с данными."
       ],
-      "delivery": "Берём набор типовых запросов и несколько сложных исключений. На них сравниваем качество ответов и стоимость использования. До запуска согласуем случаи, которые ассистент передаёт сотруднику.",
-      "estimate": "На цену влияют объём и структура документов, число интеграций, требования к доступу и частота запросов. Использование модели и инфраструктура могут оплачиваться отдельно.",
+      "delivery": "Перед разработкой берём реальные вопросы и проверяем ответы на ваших материалах. Добавляем сложные случаи, где документ устарел, данных не хватает или вопрос должен увидеть сотрудник.",
+      "estimate": "Оценка зависит от числа документов и языков, программы для работы, требований к доступу и числа запросов. Платные модели и размещение считаем отдельно, чтобы было понятно, сколько будет стоить использование.",
       "faq": [
         [
           "Что происходит, если ответ неизвестен?",
@@ -377,20 +387,21 @@
           "Можно запретить отправку сообщения без подтверждения?",
           "Да. Можно оставить черновик в интерфейсе сотрудника и отправлять его только после подтверждения."
         ]
-      ]
+      ],
+      "proof": "Согласуем, какие документы ассистенту доступны, кто видит результат и в каких случаях действие требует подтверждения. Можно ограничиться поиском или черновиками, а отправку оставить сотруднику."
     },
     "en": {
       "title": "Custom AI assistants for business",
       "description": "Build an AI assistant for document search, draft responses and enquiry triage, with integration into the tools your team uses.",
-      "intro": "We build AI assistants for work that involves reading and writing: searching a knowledge base, sorting enquiries and drafting responses.",
+      "intro": "We build AI assistants that help staff work through documents and incoming questions. Someone can ask about a refund and get the relevant policy link, or review and edit a draft before sending it.",
       "scope": [
         "Search internal documents and show source references where the material supports them.",
         "Classify incoming enquiries and prepare draft responses for staff to review.",
         "Integrate with a team chat, web form or CRM when access is available.",
         "Use a test set, define what happens on unknown questions and set limits on actions involving records."
       ],
-      "delivery": "Choose representative requests and tricky exceptions. Use those cases to assess answer quality and operating cost. Agree in advance when the assistant should hand something to a person.",
-      "estimate": "Cost depends on the document set, integrations, access requirements and usage. Model and infrastructure charges may be separate.",
+      "delivery": "We test real questions against your material before building the workflow. We include cases where a policy is out of date, an answer is missing or the request needs to go to a person.",
+      "estimate": "Cost depends on the documents and languages, the tools we connect, access requirements and usage. We estimate model and hosting charges separately so you can see what it'd cost to run.",
       "faq": [
         [
           "What happens when an answer is missing?",
@@ -400,7 +411,8 @@
           "Can we approve responses before they are sent?",
           "Yes. The assistant can keep its response as a draft until a staff member approves it."
         ]
-      ]
+      ],
+      "proof": "We agree on which documents the assistant can read, who sees the output and what requires approval. It can start with search or drafts, with staff handling the actual send."
     }
   }
 ]

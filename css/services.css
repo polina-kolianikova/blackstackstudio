@@ -1,4 +1,4 @@
-:root { color-scheme: dark; font-family: Onest, system-ui, sans-serif; color: #f1f1f1; background: #080808; }
+:root { color-scheme: dark; font-family: system-ui, sans-serif; color: #f1f1f1; background: #080808; }
 * { box-sizing: border-box; }
 body { margin: 0; line-height: 1.7; }
 a { color: inherit; text-underline-offset: .24em; }
@@ -36,14 +36,10 @@ footer { border-top: 1px solid #333; padding-block: 30px; display: flex; flex-wr
 }
 
 .service-nav__services { margin-left: auto; }
-.service-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
-.service-actions > a { min-height: 44px; display: inline-flex; align-items: center; }
 .service-faq h3 { font-size: 1.12rem; margin: 1.6rem 0 0.25rem; }
 .service-faq p { margin-top: 0; }
-.case-image { display: block; width: 100%; height: auto; margin-top: 28px; }
-.contact .email { display: block; margin-left: 0; }
 @media (max-width: 600px) {
   .service-nav__services { margin-left: 0; }
-  .service-actions { column-gap: 16px; }
   h1 { font-size: clamp(30px, 8vw, 42px); }
 }
+.service-contact-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 16px; overflow-wrap: anywhere; }
