@@ -460,6 +460,8 @@ def home(lang):
     soup.find("link", href=re.compile(r"/css/style\.css"))["href"] = "/css/style.css?v=seo2"
     metadata(soup, lang, path_for(lang), COPY[lang]["title"], COPY[lang]["description"], alternatives())
     language_assets(soup, lang, "/")
+    for script in soup.select('script[src^="/js/i18n.js?"], script[src^="/js/i18n-ka.js?"]'):
+        script["src"] = script["src"].split("?", 1)[0] + "?v=team20261214"
     soup.head.append(tag(soup, "link", rel="stylesheet", href="/css/home-services.css?v=20261213b"))
     write(path_for(lang).lstrip("/") + "index.html", str(soup))
 
