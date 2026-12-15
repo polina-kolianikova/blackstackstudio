@@ -1,16 +1,19 @@
 {
   "targets": [
     {
-      "name": "accepted",
-      "ref": "cdf1843768262a83f43b90ed195832780fb9401f",
+      "name": "candidate-home",
+      "ref": "482e32f04a3ec74de3775d6165713f747edb0bfd",
       "origin": "http://127.0.0.1:8888",
-      "strict": false
+      "strict": false,
+      "scope": "home",
+      "consent": true
     },
     {
-      "name": "before-live",
-      "ref": "live",
-      "origin": "https://blackstackstudio.com",
-      "strict": false
+      "name": "candidate-sitemap",
+      "ref": "482e32f04a3ec74de3775d6165713f747edb0bfd",
+      "origin": "http://127.0.0.1:8888",
+      "strict": false,
+      "scope": "sitemap"
     }
   ]
 }

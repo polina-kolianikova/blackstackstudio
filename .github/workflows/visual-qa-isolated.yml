@@ -45,7 +45,9 @@ jobs:
         run: python -m http.server 8888 --bind 127.0.0.1 --directory baseline-site >/tmp/visual-local.log 2>&1 &
       - name: Capture pages
         env:
+          QA_SCOPE: ${{ matrix.scope }}
           SITE_URL: ${{ matrix.origin }}
+          VERIFY_CONSENT: ${{ matrix.consent }}
           STRICT_MODE: ${{ matrix.strict }}
         working-directory: .visual-qa
         run: node capture.mjs

@@ -13,7 +13,6 @@ const browser = await chromium.launch({
 
 const key = path => path.replace(/^\//, '').replace(/\/$/, '').replaceAll('/', '__') || 'home-ru';
 const lang = path => /^\/(en|uk|ka)(\/|$)/.exec(path)?.[1] || 'ru';
-const publicHost = 'blackstackstudio.com';
 const contexts = {};
 await mkdir(root, { recursive:true });
 try {
@@ -28,7 +27,7 @@ try {
     });
     await contexts[width + ':' + reduced].route('**/*', async route => {
       const url = new URL(route.request().url());
-      if (url.pathname === '/funnel' || url.pathname === '/analytics' || url.pathname === '/collect')
+      if (route.request().method() === 'POST' || url.pathname === '/funnel' || url.pathname === '/analytics' || url.pathname === '/collect')
         return route.fulfill({status:204,body:''});
       if (url.origin === origin.origin || url.protocol === 'data:' || url.protocol === 'blob:') return route.continue();
       return route.abort('blockedbyclient');
@@ -38,16 +37,64 @@ try {
   for (const width of widths) for (const path of routes) tasks.push([path,width,!homes.has(path)]);
   for (const path of routes.filter(path=>homes.has(path))) tasks.push([path,390,true]);
   const homeTasks = tasks.filter(([path])=>homes.has(path));
-  for (const task of homeTasks) await capture(...task);
-  const inside = tasks.filter(([path])=>!homes.has(path));
+  if (process.env.QA_SCOPE!=='sitemap') for (const task of homeTasks) await capture(...task);
+  const inside = process.env.QA_SCOPE==='home' ? [] : tasks.filter(([path])=>!homes.has(path));
   await Promise.all(Array.from({length:4}, async()=> {
     while (inside.length) {const task=inside.shift(); await capture(...task);}
   }));
   console.log(JSON.stringify({checks:out.length, errors:out.filter(check=>check.errors.length).length,
     host:origin.hostname, homes:out.filter(check=>homes.has(check.path)).map(check=>({path:check.path,width:check.width,reduced:check.reduced, state:check.state, errors:check.errors}))},null,2));
+  if (process.env.VERIFY_CONSENT==='true') await consentTest();
   if (process.env.STRICT_MODE==='true') {
     const problems=out.filter(check=>check.errors.length);
     if(problems.length) process.exitCode=1;
+  }
+
+  async function consentTest() {
+    const context=await browser.newContext({viewport:{width:390,height:844},locale:'ru-RU'});
+    const page=await context.newPage();
+    const eventLog=[];
+    await context.route('**/*',async route=>{
+      const req=route.request(),url=new URL(req.url());
+      if(req.method()==='POST') {
+        eventLog.push({url:url.origin+url.pathname,body:req.postDataJSON()});
+        return route.fulfill({status:204,body:'',headers:{'Access-Control-Allow-Origin':origin.origin}});
+      }
+      if(url.origin===origin.origin || url.protocol==='data:' || url.protocol==='blob:') return route.continue();
+      return route.abort('blockedbyclient');
+    });
+    await page.goto(new URL('/services/telegram-bots/',origin).toString(),{waitUntil:'domcontentloaded'});
+    const endpoint=await page.locator('meta[name="blackstack-funnel"]').getAttribute('content',{timeout:5000});
+    assert.ok(endpoint,'measurement meta present');
+    await page.waitForTimeout(250);
+    assert.equal(eventLog.length,0,'no measurement on first visit');
+    const reject=page.locator('#privacyNotice button').first();
+    await reject.click();
+    await page.waitForTimeout(150);
+    assert.equal(eventLog.length,0,'no measurement after essential-only consent');
+    const open=page.locator('[data-privacy-settings]').first();
+    await open.click();
+    const choice=page.locator('#privacySettings input[name="measurement"]');
+    await choice.check();
+    await page.locator('#privacySettings button').nth(1).click();
+    const bot=page.locator('a[href*="t.me/blackstackstudio_bot"]').first();
+    await bot.evaluate(link=>{
+      link.addEventListener('click',event=>event.preventDefault(),{once:true});
+      link.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
+    });
+    await page.waitForTimeout(350);
+    assert.deepEqual(eventLog.map(row=>row.body?.event),['page_view','cta_click']);
+    assert.equal(eventLog[1].body.target,'bot');
+    assert.ok(eventLog.every(row=>row.url===endpoint),'all intercepted events point to configured collector');
+    assert.ok(eventLog.every(row=>Object.keys(row.body).sort().join(',')==='device,event,lang,page,referral,target'));
+    await open.click();
+    await choice.uncheck();
+    await page.locator('#privacySettings button').nth(1).click();
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.waitForTimeout(200);
+    assert.equal(eventLog.length,2,'no further requests after withdrawal');
+    await writeFile(root+'/consent-check.json',JSON.stringify({passed:true,events:eventLog},null,2)+'\n');
+    await context.close();
   }
 
   async function capture(path, width, reduced) {
