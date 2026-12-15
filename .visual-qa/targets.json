@@ -1,0 +1,16 @@
+{
+  "targets": [
+    {
+      "name": "accepted",
+      "ref": "cdf1843",
+      "origin": "http://127.0.0.1:8888",
+      "strict": false
+    },
+    {
+      "name": "before-live",
+      "ref": "live",
+      "origin": "https://blackstackstudio.com",
+      "strict": false
+    }
+  ]
+}

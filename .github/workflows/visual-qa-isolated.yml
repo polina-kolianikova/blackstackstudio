@@ -1,0 +1,61 @@
+name: One-off visual verification
+on:
+  push:
+    branches: [codex/visual-qa-20261215]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.spec.outputs.targets }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: spec
+        run: echo "targets=$(jq -c '.targets' .visual-qa/targets.json)" >> "$GITHUB_OUTPUT"
+  verify:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.targets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: matrix.ref != 'live'
+        with:
+          ref: ${{ matrix.ref }}
+          path: baseline-site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Chromium and contact-sheet dependencies
+        working-directory: .visual-qa
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          pip install Pillow==11.3.0
+      - name: Serve archived files locally in the runner
+        if: matrix.ref != 'live'
+        run: python -m http.server 8888 --bind 127.0.0.1 --directory baseline-site >/tmp/visual-local.log 2>&1 &
+      - name: Capture pages
+        env:
+          SITE_URL: ${{ matrix.origin }}
+          STRICT_MODE: ${{ matrix.strict }}
+        working-directory: .visual-qa
+        run: node capture.mjs
+      - name: Generate contact sheets
+        if: always()
+        working-directory: .visual-qa
+        run: python sheet.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-${{ matrix.name }}
+          path: .visual-qa/visual-artifacts
+          retention-days: 4
