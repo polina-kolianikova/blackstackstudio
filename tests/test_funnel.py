@@ -35,11 +35,29 @@ class FunnelTests(unittest.TestCase):
                 self.assertIsNone(page.select_one("#hero .home-actions"))
                 self.assertIsNotNone(page.select_one(".nav__cta[data-bot-link='nav']"))
                 self.assertIn("blackstackstudio_bot", page.select_one(".nav__cta")["href"])
-                self.assertEqual([link["href"] for link in page.select("#projects a[data-project-title]")],
-                                 [item["url"] for item in projects])
-                self.assertFalse(page.select("#services a[href$='/cases/js-english/']"))
+                fallback = page.select("#projects .project-fallback a")
+                self.assertEqual([link["href"] for link in fallback], [item["url"] for item in projects])
+                self.assertTrue(all(link.select_one("img[src]") for link in fallback))
+                self.assertFalse(page.select("a[href*='/cases/']"))
+                self.assertEqual(len(page.select('script[src^="/js/spiral-integration.js"]')), 1)
+                self.assertIn("restore20261215", page.select_one('script[src^="/js/spiral-integration.js"]')["src"])
                 if prefix in ("", "en/"):
-                    self.assertIsNotNone(page.select_one(f"#services a[href='/{prefix}cases/']"))
+                    self.assertIsNotNone(page.select_one(f"#services a[href='/{prefix}services/']"))
+
+    def test_existing_case_links_return_to_the_selected_work_section(self):
+        for prefix in ("", "en/"):
+            for route in ("cases/", "cases/website-enquiry-bot/", "cases/js-english/"):
+                page = BeautifulSoup((ROOT / (prefix + route + "index.html")).read_text(encoding="utf-8"),
+                                     "html.parser")
+                self.assertIn(f"/{prefix}#projects", page.select_one('meta[http-equiv="refresh"]')["content"])
+
+    def test_public_measurement_uses_the_studio_collector(self):
+        endpoint = "https://91.99.95.9/funnel"
+        for path in ("index.html", "en/services/telegram-bots/index.html", "uk/cookies.html", "ka/index.html"):
+            page = BeautifulSoup((ROOT / path).read_text(encoding="utf-8"), "html.parser")
+            self.assertEqual(page.select_one('meta[name="blackstack-funnel"]')["content"], endpoint)
+            self.assertEqual(len(page.select('script[src^="/js/funnel.js"]')), 1)
+
 
     def test_new_services_use_bot_as_primary_contact(self):
         landings = json.loads((ROOT / "seo/landing-pages.json").read_text(encoding="utf-8")) + json.loads((ROOT / "seo/new-offers.json").read_text(encoding="utf-8-sig"))

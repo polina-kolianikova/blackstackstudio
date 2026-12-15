@@ -24,9 +24,9 @@
           "Настраиваем редактор под типы контента, которые вы обновляете. Доступ и инструкция передаются вместе с сайтом."
         ]
       ],
-      "proof": "На сайте BlackStack Studio услуги опубликованы отдельными страницами, а обращение можно передать через Telegram-бота. В своём проекте вы можете выбрать форму, почту, Telegram или CRM после проверки доступов.",
       "cta": "Описать задачу сайта",
-      "scenario": "Посетитель открывает нужную услугу, смотрит примеры работ и отправляет запрос. Менеджер получает обращение в согласованном канале. Если нужен перенос сайта, заранее определяем, какие адреса и материалы сохраняем."
+      "scenario": "Посетитель открывает нужную услугу, смотрит примеры работ и отправляет запрос. Менеджер получает обращение в согласованном канале. Если нужен перенос сайта, заранее определяем, какие адреса и материалы сохраняем.",
+      "proof": "При переезде собираем список адресов, по которым люди уже приходят на сайт. Новые страницы связываем со старыми. После публикации проверяем переходы, формы и письма, чтобы заявки продолжали доходить."
     },
     "en": {
       "title": "Corporate website development",
@@ -50,14 +50,13 @@
           "We set up editing for the content you update regularly and hand over access and instructions."
         ]
       ],
-      "proof": "BlackStack Studio uses separate service pages and passes incoming project briefs to the team through Telegram. For your site, we agree whether enquiries go to email, Telegram or an existing CRM.",
       "cta": "Describe your website project",
-      "scenario": "A visitor opens a service page, checks examples of relevant work and sends a request. A manager receives it in the agreed channel. For a rebuild, we map the old pages and URLs before switching over."
+      "scenario": "A visitor opens a service page, checks examples of relevant work and sends a request. A manager receives it in the agreed channel. For a rebuild, we map the old pages and URLs before switching over.",
+      "proof": "During a migration we map the pages people already visit, set up the new destinations and check that links, forms and email still work after launch."
     },
     "related_services": [
       "lead-automation"
-    ],
-    "case": "website-enquiry-bot"
+    ]
   },
   {
     "slug": "landing-pages",
@@ -243,9 +242,9 @@
           "Да. Для консультации можно дать прямой контакт менеджера, а боту поручить сбор данных и уведомления."
         ]
       ],
-      "proof": "Собственный бот BlackStack Studio принимает описание проекта и вложения, показывает черновик перед отправкой и передаёт заявку команде.",
       "cta": "Описать задачу бота",
-      "scenario": "Клиент выбирает услугу и свободное время. Бот подтверждает запись, напоминает о ней и даёт перенести её, если подключённый календарь поддерживает эти действия. Оплату обсуждаем после проверки платёжного сервиса."
+      "scenario": "Клиент выбирает услугу и свободное время. Бот подтверждает запись, напоминает о ней и даёт перенести её, если подключённый календарь поддерживает эти действия. Оплату обсуждаем после проверки платёжного сервиса.",
+      "proof": "Запись может идти в календарь, заявка в CRM, а уведомление в рабочий чат. Если у нужного сервиса нет API или доступ ограничен тарифом, выясняем это до разработки."
     },
     "en": {
       "title": "Custom Telegram bot development for businesses",
@@ -269,14 +268,13 @@
           "Yes. Keep a direct contact available for conversations and use the bot to collect information and send notifications."
         ]
       ],
-      "proof": "Our own bot takes a project brief and attachments, lets the customer review it and sends the enquiry to our team.",
       "cta": "Describe your bot",
-      "scenario": "The customer picks a service and an available time. The bot can confirm, send reminders and reschedule if the calendar supports those actions. We check the payment provider before including payment."
+      "scenario": "The customer picks a service and an available time. The bot can confirm, send reminders and reschedule if the calendar supports those actions. We check the payment provider before including payment.",
+      "proof": "Bookings can go to a calendar, leads to a CRM and notifications to the team's chat. We check for API access and plan limits before building."
     },
     "related_services": [
       "lead-automation"
-    ],
-    "case": "website-enquiry-bot"
+    ]
   },
   {
     "slug": "lead-automation",
@@ -303,9 +301,9 @@
           "При наличии серверного приёма сохраняем заявку с признаками доставки, повторяем отправку и выводим ошибку для ответственного."
         ]
       ],
-      "proof": "В нашем собственном боте заявка сначала сохраняется, затем команда получает карточку с общим статусом. Менеджер может взять обращение в работу.",
       "cta": "Описать, куда сейчас попадают заявки",
-      "scenario": "Посетитель отправляет форму. Сайт сохраняет обращение и подтверждает приём. Затем интеграция создаёт карточку в CRM и уведомляет ответственного. Если CRM недоступна, очередь повторяет передачу, а сбой виден в журнале."
+      "scenario": "Посетитель отправляет форму. Сайт сохраняет обращение и подтверждает приём. Затем интеграция создаёт карточку в CRM и уведомляет ответственного. Если CRM недоступна, очередь повторяет передачу, а сбой виден в журнале.",
+      "proof": "Для заявок с сайта можно сделать запись на сервере до передачи в CRM. Если CRM временно недоступна, заявка остаётся в очереди. Команда видит, что ушло и где нужна ручная проверка."
     },
     "en": {
       "title": "Website leads to your CRM and Telegram",
@@ -329,15 +327,14 @@
           "With a server-side intake we can keep the enquiry, retry delivery and expose the failure to the person responsible."
         ]
       ],
-      "proof": "Our own Telegram bot saves a submitted enquiry before sending the team a card with a shared status that a manager can claim.",
       "cta": "Describe your current enquiry flow",
-      "scenario": "The visitor submits a form and receives a confirmation. The integration creates a CRM record and notifies the owner. If the CRM is unavailable, the enquiry stays in a queue for retry and the failure is logged."
+      "scenario": "The visitor submits a form and receives a confirmation. The integration creates a CRM record and notifies the owner. If the CRM is unavailable, the enquiry stays in a queue for retry and the failure is logged.",
+      "proof": "We can save a website enquiry before sending it to the CRM. If the CRM goes offline, the enquiry stays in the queue. Staff can see what went through and what needs a manual check."
     },
     "related_services": [
       "telegram-bots",
       "corporate-websites"
-    ],
-    "case": "website-enquiry-bot"
+    ]
   },
   {
     "slug": "mvp-development",

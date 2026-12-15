@@ -43,5 +43,3 @@ footer { border-top: 1px solid #333; padding-block: 30px; display: flex; flex-wr
   h1 { font-size: clamp(30px, 8vw, 42px); }
 }
 .service-contact-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 16px; overflow-wrap: anywhere; }
-
-.service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }

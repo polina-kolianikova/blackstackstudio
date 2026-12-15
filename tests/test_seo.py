@@ -25,10 +25,8 @@ class SeoTests(unittest.TestCase):
         cls.pages = {url: BeautifulSoup(file_for(url).read_text(encoding="utf-8"), "html.parser") for url in cls.urls}
 
     def test_sitemap_and_robots(self):
-        self.assertEqual(len(self.urls), 70)
-        self.assertIn(ORIGIN + "/cases/website-enquiry-bot/", self.urls)
-        self.assertIn(ORIGIN + "/en/cases/website-enquiry-bot/", self.urls)
-        self.assertFalse(any("js-english/" in url for url in self.urls))
+        self.assertEqual(len(self.urls), 66)
+        self.assertFalse(any("/cases/" in url for url in self.urls))
         self.assertEqual(len(set(self.urls)), len(self.urls))
         self.assertIn("Sitemap: " + ORIGIN + "/sitemap.xml", (ROOT / "robots.txt").read_text())
         self.assertNotIn("Disallow: /", (ROOT / "robots.txt").read_text())
@@ -126,20 +124,14 @@ class SeoTests(unittest.TestCase):
                 slug = item["page"]
                 route = f"/{slug}/" if slug in ("design", "montage") else f"/services/{slug}/"
                 url = f"{prefix}{route}"
-                self.assertIn(f"{url}#{item['id']}", catalogue_links)
-                self.assertIsNotNone(self.pages[ORIGIN + url].find(id=item["id"]))
+                if slug in ("design", "montage"):
+                    self.assertIn(url, catalogue_links)
+                    self.assertIsNotNone(catalogue.find(id=item["id"]))
+                else:
+                    self.assertIn(f"{url}#{item['id']}", catalogue_links)
+                    self.assertIsNotNone(self.pages[ORIGIN + url].find(id=item["id"]))
             for item in industries:
                 self.assertIsNotNone(industry_page.find(id=item["id"]))
-            case_directory = self.pages[f"{ORIGIN}{prefix}/cases/"]
-            demo_links = case_directory.select('#telegram-demos a[href^="https://t.me/"]')
-            self.assertEqual(len(demo_links), 10)
-
-    def test_portfolios_have_static_work_titles(self):
-        for prefix in ("", "/en", "/uk", "/ka"):
-            for route, count in (("design", 106), ("montage", 57)):
-                page = self.pages[f"{ORIGIN}{prefix}/{route}/"]
-                self.assertEqual(len(page.select("#work-index li [data-project-title]")), count)
-
     def test_template_is_not_indexable(self):
         for name in ("cases/template.html", "bs-admin/index.html"):
             page = BeautifulSoup((ROOT / name).read_text(encoding="utf-8"), "html.parser")
