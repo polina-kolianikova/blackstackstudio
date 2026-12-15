@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   plan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       targets: ${{ steps.spec.outputs.targets }}
     steps:
@@ -15,7 +15,7 @@ jobs:
         run: echo "targets=$(jq -c '.targets' .visual-qa/targets.json)" >> "$GITHUB_OUTPUT"
   verify:
     needs: plan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false

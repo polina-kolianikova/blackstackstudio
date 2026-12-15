@@ -2,7 +2,7 @@
   "targets": [
     {
       "name": "accepted",
-      "ref": "cdf1843",
+      "ref": "cdf1843768262a83f43b90ed195832780fb9401f",
       "origin": "http://127.0.0.1:8888",
       "strict": false
     },
