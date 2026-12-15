@@ -1,0 +1,690 @@
+[
+  {
+    "id": "dentists",
+    "group": "health",
+    "services": [
+      "corporate-websites",
+      "telegram-bots"
+    ],
+    "ru": [
+      "Стоматологии",
+      "Сайт с услугами и ценами, запись на приём через форму или Telegram, перенос визита и напоминания."
+    ],
+    "en": [
+      "Dental practices",
+      "Show treatments and prices, take appointment requests on the website or Telegram, and send reminders or rescheduling options."
+    ]
+  },
+  {
+    "id": "medical-clinics",
+    "group": "health",
+    "services": [
+      "corporate-websites",
+      "lead-automation"
+    ],
+    "ru": [
+      "Медицинские клиники",
+      "Помогите пациенту выбрать услугу и филиал. Передавайте административные вопросы и заявки на приём в регистратуру."
+    ],
+    "en": [
+      "Medical clinics",
+      "Help patients choose a service and branch. Route appointment requests and administrative questions to reception."
+    ]
+  },
+  {
+    "id": "salons-barbershops",
+    "group": "health",
+    "services": [
+      "telegram-bots",
+      "corporate-websites"
+    ],
+    "ru": [
+      "Салоны красоты и барбершопы",
+      "Онлайн-запись с выбором мастера и услуги, перенос визита и заявки на подарочные сертификаты."
+    ],
+    "en": [
+      "Beauty salons and barbershops",
+      "Let customers book or reschedule with a chosen stylist and request gift vouchers."
+    ]
+  },
+  {
+    "id": "spas-massage",
+    "group": "health",
+    "services": [
+      "corporate-websites",
+      "telegram-bots"
+    ],
+    "ru": [
+      "Spa и массаж",
+      "Покажите процедуры на сайте, принимайте записи к специалистам и напоминайте клиентам о визите."
+    ],
+    "en": [
+      "Spas and massage practices",
+      "List treatments, accept bookings with individual practitioners and send appointment reminders."
+    ]
+  },
+  {
+    "id": "pet-grooming",
+    "group": "health",
+    "services": [
+      "telegram-bots",
+      "corporate-websites"
+    ],
+    "ru": [
+      "Груминг и услуги для животных",
+      "Подбор ухода по виду и размеру питомца, заявки на визит и расписание мастеров."
+    ],
+    "en": [
+      "Pet grooming and pet services",
+      "Help owners choose grooming options for their pet and request an appointment with an available groomer."
+    ]
+  },
+  {
+    "id": "veterinary-clinics",
+    "group": "health",
+    "services": [
+      "corporate-websites",
+      "lead-automation"
+    ],
+    "ru": [
+      "Ветеринарные клиники",
+      "Запись на приём, контакт владельца питомца и передача организационных вопросов администратору."
+    ],
+    "en": [
+      "Veterinary clinics",
+      "Collect appointment requests and owner contact details, and direct administrative questions to reception."
+    ]
+  },
+  {
+    "id": "flower-shops",
+    "group": "food-retail",
+    "services": [
+      "ecommerce-development",
+      "telegram-bots"
+    ],
+    "ru": [
+      "Цветочные магазины",
+      "Каталог букетов с доставкой или самовывозом. Для индивидуального заказа можно собрать бюджет, повод и пожелания."
+    ],
+    "en": [
+      "Florists",
+      "Offer a bouquet catalog with delivery or pickup, and take custom orders based on budget, occasion and preferences."
+    ]
+  },
+  {
+    "id": "restaurants-cafes",
+    "group": "food-retail",
+    "services": [
+      "corporate-websites",
+      "telegram-bots"
+    ],
+    "ru": [
+      "Кафе и рестораны",
+      "Онлайн-меню, бронирование столиков, заказы с собой и отдельная форма для мероприятий."
+    ],
+    "en": [
+      "Cafés and restaurants",
+      "Publish a menu online and take table bookings, takeaway orders and event enquiries."
+    ]
+  },
+  {
+    "id": "bakeries",
+    "group": "food-retail",
+    "services": [
+      "ecommerce-development",
+      "telegram-bots"
+    ],
+    "ru": [
+      "Пекарни и кондитерские",
+      "Покажите ассортимент, принимайте предзаказы и заявки на торты с выбором даты получения."
+    ],
+    "en": [
+      "Bakeries and confectioners",
+      "Show your range, accept preorders and take custom cake requests with a chosen collection date."
+    ]
+  },
+  {
+    "id": "food-delivery",
+    "group": "food-retail",
+    "services": [
+      "ecommerce-development",
+      "mobile-app-development"
+    ],
+    "ru": [
+      "Доставка еды",
+      "Меню, корзина, адрес доставки и статусы заказа. В собственном приложении можно добавить профиль и уведомления."
+    ],
+    "en": [
+      "Food delivery",
+      "Add menus, checkout, delivery addresses and order tracking. A custom app can include profiles and notifications."
+    ]
+  },
+  {
+    "id": "auto-repair",
+    "group": "services",
+    "services": [
+      "corporate-websites",
+      "lead-automation"
+    ],
+    "ru": [
+      "Автосервисы и шиномонтаж",
+      "Заявка с данными автомобиля и видом работ. Запросы записи и оценки можно передавать в общий учёт обращений."
+    ],
+    "en": [
+      "Auto repair and tyre shops",
+      "Collect vehicle details and the work needed, then route booking and quote requests into one place."
+    ]
+  },
+  {
+    "id": "vehicle-equipment-rental",
+    "group": "property-travel",
+    "services": [
+      "web-development",
+      "custom-software"
+    ],
+    "ru": [
+      "Прокат автомобилей и техники",
+      "Запрос по конкретной машине или оборудованию, выбор дат и документы по аренде в личном кабинете."
+    ],
+    "en": [
+      "Vehicle and equipment rental",
+      "Capture requests for specific vehicles or equipment, let customers choose dates and keep booking documents in their account."
+    ]
+  },
+  {
+    "id": "fitness-studios",
+    "group": "health",
+    "services": [
+      "telegram-bots",
+      "mobile-app-development"
+    ],
+    "ru": [
+      "Фитнес и спортивные студии",
+      "Запись на пробные занятия и тренировки, выбор направления и заявки на абонемент."
+    ],
+    "en": [
+      "Gyms and sports studios",
+      "Help customers find a class, book a trial or training session and enquire about membership."
+    ]
+  },
+  {
+    "id": "schools-tutors",
+    "group": "education",
+    "services": [
+      "web-development",
+      "telegram-bots"
+    ],
+    "ru": [
+      "Школы, курсы и репетиторы",
+      "Запись на пробный урок, подбор программы и заявки на корпоративное обучение. При необходимости добавим личный кабинет."
+    ],
+    "en": [
+      "Schools, training providers and tutors",
+      "Book trial lessons, help learners choose a programme and collect corporate training enquiries. Add learner accounts where needed."
+    ]
+  },
+  {
+    "id": "online-schools",
+    "group": "education",
+    "services": [
+      "landing-pages",
+      "custom-software"
+    ],
+    "ru": [
+      "Онлайн-школы",
+      "Страница курса, набор участников и личные кабинеты, в которых ученики видят прохождение программы."
+    ],
+    "en": [
+      "Online schools",
+      "Publish course pages, enrol learners and give them accounts where they can track programme progress."
+    ]
+  },
+  {
+    "id": "cleaning-companies",
+    "group": "services",
+    "services": [
+      "landing-pages",
+      "lead-automation"
+    ],
+    "ru": [
+      "Клининговые компании",
+      "Собирайте заявки с площадью и типом объекта, дополнительными работами и графиком регулярной уборки."
+    ],
+    "en": [
+      "Cleaning companies",
+      "Collect the property type and size, requested extras and the preferred schedule for recurring cleaning."
+    ]
+  },
+  {
+    "id": "home-repairs",
+    "group": "services",
+    "services": [
+      "landing-pages",
+      "lead-automation"
+    ],
+    "ru": [
+      "Ремонт и бытовые услуги",
+      "На странице услуги клиент может описать проблему и получить предварительный расчёт по правилам компании."
+    ],
+    "en": [
+      "Repairs and home services",
+      "Let customers describe the problem on the service page and request a preliminary estimate based on your rules."
+    ]
+  },
+  {
+    "id": "construction-renovation",
+    "group": "property-travel",
+    "services": [
+      "corporate-websites",
+      "custom-software"
+    ],
+    "ru": [
+      "Строительство и ремонт помещений",
+      "Портфолио объектов и форма запроса сметы. Для команды можно добавить учёт объектов, задач и документов."
+    ],
+    "en": [
+      "Construction and renovation",
+      "Show past projects and collect quote requests. Add a system for site records, tasks and documents where needed."
+    ]
+  },
+  {
+    "id": "architecture-interiors",
+    "group": "property-travel",
+    "services": [
+      "corporate-websites",
+      "design"
+    ],
+    "ru": [
+      "Архитектура и интерьер",
+      "Портфолио проектов и страницы услуг. Для переговоров с заказчиками можно подготовить презентацию."
+    ],
+    "en": [
+      "Architecture and interior design",
+      "Publish a project portfolio and explain your services. Prepare a presentation for conversations with clients."
+    ]
+  },
+  {
+    "id": "real-estate",
+    "group": "property-travel",
+    "services": [
+      "web-development",
+      "custom-software"
+    ],
+    "ru": [
+      "Недвижимость",
+      "Каталог объектов с фильтрами, заявки на просмотр и кабинет для клиента или партнёра."
+    ],
+    "en": [
+      "Real estate",
+      "Build a searchable property catalog, accept viewing requests and give customers or partners an account."
+    ]
+  },
+  {
+    "id": "hotels-guesthouses",
+    "group": "property-travel",
+    "services": [
+      "corporate-websites",
+      "automation-ai"
+    ],
+    "ru": [
+      "Отели и гостевые дома",
+      "Покажите номера и условия проживания, принимайте заявки на бронирование и свяжите их с действующей системой учёта."
+    ],
+    "en": [
+      "Hotels and guesthouses",
+      "Show rooms and booking terms, collect booking requests and connect them to your existing reservation system."
+    ]
+  },
+  {
+    "id": "short-term-rentals",
+    "group": "property-travel",
+    "services": [
+      "web-development",
+      "automation-ai"
+    ],
+    "ru": [
+      "Посуточная аренда",
+      "Карточки объектов, даты и заявки на проживание. Доступность можно показывать из подключённого календаря."
+    ],
+    "en": [
+      "Short-term rentals",
+      "Publish property details, dates and booking requests. Show availability from a connected calendar."
+    ]
+  },
+  {
+    "id": "tours-excursions",
+    "group": "property-travel",
+    "services": [
+      "landing-pages",
+      "telegram-bots"
+    ],
+    "ru": [
+      "Туризм, экскурсии и мероприятия",
+      "Страница маршрута или события с выбором даты. В Telegram можно принять заявку и подключить разовую оплату."
+    ],
+    "en": [
+      "Tours, excursions and activities",
+      "Publish an itinerary or activity page with a date picker. Take enquiries in Telegram and add one-off payments where appropriate."
+    ]
+  },
+  {
+    "id": "events-conferences",
+    "group": "creators",
+    "services": [
+      "event-platforms",
+      "landing-pages"
+    ],
+    "ru": [
+      "Организаторы мероприятий и конференций",
+      "Регистрация и страницы событий, доступ к онлайн-эфиру, чат и интерактив для участников."
+    ],
+    "en": [
+      "Event organisers and conferences",
+      "Publish event pages, register attendees and offer livestream access, chat and interactive elements."
+    ]
+  },
+  {
+    "id": "online-fashion",
+    "group": "food-retail",
+    "services": [
+      "ecommerce-development",
+      "mobile-app-development"
+    ],
+    "ru": [
+      "Интернет-магазины и бренды одежды",
+      "Каталог с размерами и цветами, корзина, оплата и доставка. Клиента можно уведомлять о статусе заказа."
+    ],
+    "en": [
+      "Online stores and fashion brands",
+      "Offer a catalog with sizes and colours, checkout, payments and delivery, with order updates for customers."
+    ]
+  },
+  {
+    "id": "marketplace-sellers",
+    "group": "food-retail",
+    "services": [
+      "design",
+      "data-and-reporting"
+    ],
+    "ru": [
+      "Продавцы на маркетплейсах",
+      "Оформление карточек товаров и инфографики. Отчёты по продажам строятся на данных, к которым есть доступ."
+    ],
+    "en": [
+      "Marketplace sellers",
+      "Prepare product listings and graphics, and build sales reports using the data you can share."
+    ]
+  },
+  {
+    "id": "wholesale-suppliers",
+    "group": "operations",
+    "services": [
+      "web-development",
+      "custom-software"
+    ],
+    "ru": [
+      "Оптовые поставщики",
+      "Каталог и оптовые заявки. В кабинете партнёра можно собрать документы и статусы заказов."
+    ],
+    "en": [
+      "Wholesale suppliers",
+      "Publish a product catalog, take wholesale enquiries and give partners one place for documents and order updates."
+    ]
+  },
+  {
+    "id": "manufacturing",
+    "group": "operations",
+    "services": [
+      "corporate-websites",
+      "custom-software"
+    ],
+    "ru": [
+      "Производство",
+      "Каталог продукции и производственных возможностей с формой расчёта. Для выбранного процесса можно добавить учёт заказов и задач."
+    ],
+    "en": [
+      "Manufacturing",
+      "Show products and capabilities, collect quote requests and track orders and tasks for a selected workflow."
+    ]
+  },
+  {
+    "id": "logistics",
+    "group": "operations",
+    "services": [
+      "custom-software",
+      "data-and-reporting"
+    ],
+    "ru": [
+      "Логистика и перевозки",
+      "Расчёт по параметрам отправки, заявки на перевозку и кабинет со статусами и документами."
+    ],
+    "en": [
+      "Logistics and freight",
+      "Estimate costs from shipment details, collect transport requests and provide a portal for status updates and documents."
+    ]
+  },
+  {
+    "id": "farming",
+    "group": "food-retail",
+    "services": [
+      "web-development",
+      "data-and-reporting"
+    ],
+    "ru": [
+      "Агробизнес и фермы",
+      "Каталог продукции и сезонные предложения. Заказы, поставки и расходы можно вести в рабочих таблицах."
+    ],
+    "en": [
+      "Agribusiness and farms",
+      "Show seasonal products and manage orders, deliveries and expenses in shared working tables."
+    ]
+  },
+  {
+    "id": "legal-notary",
+    "group": "services",
+    "services": [
+      "corporate-websites",
+      "automation-ai"
+    ],
+    "ru": [
+      "Юридические и нотариальные услуги",
+      "Страницы услуг и заявка на консультацию. Документы можно формировать по предоставленным шаблонам."
+    ],
+    "en": [
+      "Legal and notary services",
+      "Explain your services, collect consultation requests and generate documents from supplied templates."
+    ]
+  },
+  {
+    "id": "accounting-services",
+    "group": "services",
+    "services": [
+      "lead-automation",
+      "automation-ai"
+    ],
+    "ru": [
+      "Бухгалтерия и деловые услуги",
+      "Приём заявок на обслуживание, документы по шаблонам и учёт задач и сроков по выбранному процессу."
+    ],
+    "en": [
+      "Accounting and business services",
+      "Receive service enquiries, prepare documents from templates and track tasks and deadlines for a selected workflow."
+    ]
+  },
+  {
+    "id": "consultants-coaches",
+    "group": "services",
+    "services": [
+      "landing-pages",
+      "telegram-bots"
+    ],
+    "ru": [
+      "Консультанты, эксперты и коучи",
+      "Страница услуги, заявки на консультацию, а также платное сообщество или доступ к материалам."
+    ],
+    "en": [
+      "Consultants, specialists and coaches",
+      "Present services, collect consultation enquiries and offer paid communities or access to materials."
+    ]
+  },
+  {
+    "id": "recruitment",
+    "group": "operations",
+    "services": [
+      "lead-automation",
+      "ai-assistants"
+    ],
+    "ru": [
+      "HR и подбор персонала",
+      "Анкеты кандидатов, распределение обращений и выделение данных из резюме. Решение о найме остаётся за сотрудником."
+    ],
+    "en": [
+      "HR and recruitment",
+      "Collect candidate applications, route enquiries and extract information from CVs. Hiring decisions remain with the team."
+    ]
+  },
+  {
+    "id": "marketing-design-agencies",
+    "group": "creators",
+    "services": [
+      "design",
+      "data-and-reporting"
+    ],
+    "ru": [
+      "Агентства маркетинга и дизайна",
+      "Презентации услуг, учёт проектов и единый отчёт из нескольких рабочих систем."
+    ],
+    "en": [
+      "Marketing and design agencies",
+      "Prepare service presentations, track projects and consolidate data from several systems into one report."
+    ]
+  },
+  {
+    "id": "creators-media",
+    "group": "creators",
+    "services": [
+      "montage",
+      "telegram-bots"
+    ],
+    "ru": [
+      "Авторы, блогеры и медиа",
+      "Короткие видео, монтаж выпусков и оформление публикаций. Для платного сообщества можно настроить доступ."
+    ],
+    "en": [
+      "Creators, bloggers and media",
+      "Edit short videos and full episodes, design posts and manage access to a paid community."
+    ]
+  },
+  {
+    "id": "music-creative",
+    "group": "creators",
+    "services": [
+      "corporate-websites",
+      "montage"
+    ],
+    "ru": [
+      "Музыка, артисты и творческие проекты",
+      "Сайт с работами и контактами, анимация и визуальные материалы, форма для заявки на выступление."
+    ],
+    "en": [
+      "Music, performers and creative projects",
+      "Show work and contacts on a website, prepare visuals and animation, and collect performance requests."
+    ]
+  },
+  {
+    "id": "clubs-communities",
+    "group": "creators",
+    "services": [
+      "telegram-bots",
+      "custom-software"
+    ],
+    "ru": [
+      "Клубы и сообщества",
+      "Заявки на вступление, анкеты участников, доступ в закрытую группу и учёт срока подписки."
+    ],
+    "en": [
+      "Clubs and communities",
+      "Collect membership applications, manage member profiles and control access and subscription expiry."
+    ]
+  },
+  {
+    "id": "nonprofits",
+    "group": "services",
+    "services": [
+      "corporate-websites",
+      "lead-automation"
+    ],
+    "ru": [
+      "Некоммерческие проекты и фонды",
+      "Сайт проекта, заявки участников и волонтёров. Обращения можно направлять в действующую CRM."
+    ],
+    "en": [
+      "Nonprofits and foundations",
+      "Build a project website, take participant and volunteer applications, and route enquiries to your CRM."
+    ]
+  },
+  {
+    "id": "startups",
+    "group": "digital",
+    "services": [
+      "mvp-development",
+      "mobile-app-development"
+    ],
+    "ru": [
+      "Стартапы и цифровые сервисы",
+      "Кликабельный прототип для проверки идеи и первая рабочая версия с одной основной функцией."
+    ],
+    "en": [
+      "Startups and digital services",
+      "Test an idea with a clickable prototype and build a first working version focused on one core function."
+    ]
+  },
+  {
+    "id": "it-saas",
+    "group": "digital",
+    "services": [
+      "custom-software",
+      "ai-assistants"
+    ],
+    "ru": [
+      "IT и SaaS-компании",
+      "Роли и кабинеты пользователей, интеграция ИИ в действующий продукт или первая версия нового сервиса."
+    ],
+    "en": [
+      "IT and SaaS companies",
+      "Build user accounts and roles, integrate AI into an existing product, or develop the first version of a new service."
+    ]
+  },
+  {
+    "id": "franchises-chains",
+    "group": "operations",
+    "services": [
+      "lead-automation",
+      "data-and-reporting"
+    ],
+    "ru": [
+      "Франшизы и сети",
+      "Единый учёт заявок и показатели филиалов. Начните с одной воронки или процесса, чтобы определить требования для всей сети."
+    ],
+    "en": [
+      "Franchises and multi-site businesses",
+      "Standardise enquiry tracking and branch reporting. Start with a single pipeline or workflow to define what the wider network needs."
+    ]
+  },
+  {
+    "id": "enterprises",
+    "group": "operations",
+    "services": [
+      "custom-software",
+      "data-and-reporting"
+    ],
+    "ru": [
+      "Крупные компании",
+      "Диагностика конкретного процесса, проектирование внутреннего модуля и обмен данными с существующими системами по согласованному заданию."
+    ],
+    "en": [
+      "Large organisations",
+      "Review a specific process, design an internal module and connect it to existing systems within the agreed scope."
+    ]
+  }
+]

@@ -25,7 +25,10 @@ class SeoTests(unittest.TestCase):
         cls.pages = {url: BeautifulSoup(file_for(url).read_text(encoding="utf-8"), "html.parser") for url in cls.urls}
 
     def test_sitemap_and_robots(self):
-        self.assertEqual(len(self.urls), 52)
+        self.assertEqual(len(self.urls), 70)
+        self.assertIn(ORIGIN + "/cases/website-enquiry-bot/", self.urls)
+        self.assertIn(ORIGIN + "/en/cases/website-enquiry-bot/", self.urls)
+        self.assertFalse(any("js-english/" in url for url in self.urls))
         self.assertEqual(len(set(self.urls)), len(self.urls))
         self.assertIn("Sitemap: " + ORIGIN + "/sitemap.xml", (ROOT / "robots.txt").read_text())
         self.assertNotIn("Disallow: /", (ROOT / "robots.txt").read_text())
@@ -52,7 +55,7 @@ class SeoTests(unittest.TestCase):
                 webpage = next(node for node in graph if node["@type"] == "WebPage")
                 self.assertEqual(webpage["url"], url)
                 self.assertEqual(webpage["inLanguage"], page.html["lang"])
-                if "/services/" in url:
+                if "/services/" in url and not url.endswith("/services/"):
                     service = next(node for node in graph if node["@type"] == "Service")
                     self.assertEqual(service["name"], page.h1.get_text())
         self.assertEqual(len(set(titles)), len(titles))
@@ -108,6 +111,28 @@ class SeoTests(unittest.TestCase):
                                 destination = BeautifulSoup(file_for(target).read_text(encoding="utf-8"), "html.parser")
                                 self.assertIsNotNone(destination.find(id=unquote(fragment)), target)
         self.assertTrue(set(self.urls).issubset(reached), set(self.urls) - reached)
+
+
+    def test_public_catalogue_covers_all_capabilities_and_industries(self):
+        capabilities = json.loads((ROOT / "seo/capabilities.json").read_text(encoding="utf-8-sig"))
+        industries = json.loads((ROOT / "seo/industries.json").read_text(encoding="utf-8-sig"))
+        self.assertEqual(len({item["id"] for item in capabilities}), 67)
+        self.assertEqual(len({item["id"] for item in industries}), 43)
+        for prefix in ("", "/en"):
+            catalogue = self.pages[f"{ORIGIN}{prefix}/services/"]
+            catalogue_links = {anchor["href"] for anchor in catalogue.select("a[href]")}
+            industry_page = self.pages[f"{ORIGIN}{prefix}/industries/"]
+            for item in capabilities:
+                slug = item["page"]
+                route = f"/{slug}/" if slug in ("design", "montage") else f"/services/{slug}/"
+                url = f"{prefix}{route}"
+                self.assertIn(f"{url}#{item['id']}", catalogue_links)
+                self.assertIsNotNone(self.pages[ORIGIN + url].find(id=item["id"]))
+            for item in industries:
+                self.assertIsNotNone(industry_page.find(id=item["id"]))
+            case_directory = self.pages[f"{ORIGIN}{prefix}/cases/"]
+            demo_links = case_directory.select('#telegram-demos a[href^="https://t.me/"]')
+            self.assertEqual(len(demo_links), 10)
 
     def test_template_is_not_indexable(self):
         for name in ("cases/template.html", "bs-admin/index.html"):

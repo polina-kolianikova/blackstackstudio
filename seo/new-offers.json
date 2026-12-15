@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "messenger-automation",
+    "parent": "automation-ai",
+    "ru": {
+      "title": "Автоматизация WhatsApp и Instagram",
+      "description": "Подключаем обработку входящих сообщений, вопросов и заявок в WhatsApp Business и Instagram через доступные официальные интерфейсы.",
+      "intro": "Автоматизируем часть входящей переписки в WhatsApp Business и Instagram. Собираем контакты и вводные, передаём диалог сотруднику, отправляем данные в согласованную систему.",
+      "scope": [
+        "Подключение официального бизнес-аккаунта и проверка доступа к нужным событиям.",
+        "Формы внутри доступных сценариев, ответы на типовые вопросы и передача диалога человеку.",
+        "Маршрутизация обращений и интеграция с CRM или рабочим чатом."
+      ],
+      "estimate": "Для оценки нужны тип аккаунта, сценарии входящих сообщений, страны, используемая CRM и доступные разрешения.",
+      "cta": "Описать переписку для автоматизации"
+    },
+    "en": {
+      "title": "WhatsApp and Instagram business automation",
+      "description": "Automate incoming chats and enquiries through supported business interfaces for WhatsApp and Instagram, with hand-off to staff or your CRM.",
+      "intro": "We help your team handle incoming WhatsApp Business and Instagram messages. Capture the essential details, route the request and let a person take over where needed.",
+      "scope": [
+        "Check the business account and whether its official interfaces support the events you need.",
+        "Collect information and answer common questions within supported messaging flows.",
+        "Route the request to an employee, CRM or work chat."
+      ],
+      "estimate": "To estimate the work, we need your account type, example conversations, market, CRM and available permissions.",
+      "cta": "Describe the conversations to automate"
+    }
+  },
+  {
+    "slug": "data-and-reporting",
+    "parent": "automation-ai",
+    "ru": {
+      "title": "Интеграции, отчёты и автоматизация данных",
+      "description": "Свяжем CRM, учёт и рабочие таблицы. Настроим отчёты, документы, панели показателей и перенос данных.",
+      "intro": "Соединяем рабочие системы и приводим данные к формату, с которым команда может работать. Примеры: отчёт из нескольких сервисов, перенос каталога или автоматическое заполнение документов.",
+      "scope": [
+        "Интеграции по API, настройка готовой CRM и обмен с таблицами.",
+        "Обработка дубликатов, выгрузка из доступных источников и сверка при переносе в новую систему.",
+        "Отчёты, панели показателей, уведомления и документы по вашим шаблонам."
+      ],
+      "estimate": "Для оценки нужны список источников, образцы полей, правила доступа и один пример ожидаемого результата.",
+      "cta": "Описать системы и данные"
+    },
+    "en": {
+      "title": "Systems integration, reporting and data automation",
+      "description": "Connect your CRM, spreadsheets and business tools. Automate reports, documents and data migration around agreed rules.",
+      "intro": "We connect the systems your team uses and shape the data into something it can act on, from a combined report to a migrated catalogue or a document filled from an order.",
+      "scope": [
+        "API integrations, ready-made CRM configuration and spreadsheet sync.",
+        "Import from authorised sources, deduplication and checks during migration.",
+        "Reporting, dashboards, notifications and documents generated from your templates."
+      ],
+      "estimate": "For an estimate, share the systems, sample fields, access requirements and an example of the expected output.",
+      "cta": "Describe your systems and data"
+    }
+  },
+  {
+    "slug": "mobile-app-development",
+    "parent": "custom-software",
+    "ru": {
+      "title": "Разработка мобильных приложений для iOS и Android",
+      "description": "Разработка мобильных приложений для клиентов и сотрудников. MVP, личные кабинеты, заказы, уведомления и интеграции.",
+      "intro": "Разрабатываем мобильные приложения для iOS и Android. Можно начать с одного сценария: записи, просмотра заказа или доступа к материалам. Объём выпуска и требования площадок обсуждаем заранее.",
+      "scope": [
+        "Прототип и первая версия с одной основной функцией.",
+        "Профили, каталоги, личные кабинеты, заказ или запись.",
+        "Уведомления, подключение рабочего API и подготовка к публикации на согласованных условиях."
+      ],
+      "estimate": "Оценка зависит от платформ, экранов, ролей, серверной части и интеграций. Для начала опишите основное действие пользователя.",
+      "cta": "Описать задачу приложения"
+    },
+    "en": {
+      "title": "iOS and Android app development",
+      "description": "Build an iOS or Android app for customers or staff. Start with an MVP or plan customer accounts, orders, notifications and integrations.",
+      "intro": "We build apps for iOS and Android. Start with one task, such as booking, checking an order or accessing member content. We agree the scope and the app stores involved before development.",
+      "scope": [
+        "Prototype and first version focused on one core action.",
+        "Profiles, catalogues, accounts, booking and order flows.",
+        "Notifications, existing API integration and preparation for store submission."
+      ],
+      "estimate": "The estimate depends on platforms, screens, roles, backend and integrations. Start by describing the main action the user should be able to take.",
+      "cta": "Describe your app project"
+    }
+  },
+  {
+    "slug": "event-platforms",
+    "parent": "custom-software",
+    "ru": {
+      "title": "Разработка платформ для онлайн-мероприятий",
+      "description": "Разработка платформ для мероприятий: регистрация, доступ участников, программа, трансляция, чат и интерактив.",
+      "intro": "Делаем веб-платформы для конференций и онлайн-событий. Участник может зарегистрироваться, открыть программу и получить доступ к эфиру из одного места.",
+      "scope": [
+        "Регистрация, программа и правила доступа участников.",
+        "Встраивание трансляции, чат, вопросы спикерам и другие форматы участия по требованиям проекта.",
+        "Панель организатора, выгрузки и подключение действующих сервисов регистрации или видео."
+      ],
+      "estimate": "Нужны формат события, дата, число участников, требования к доступу и действующие инструменты. Раздельно оценим обязанности платформы и внешних сервисов.",
+      "cta": "Описать формат мероприятия"
+    },
+    "en": {
+      "title": "Online event platform development",
+      "description": "Build a platform for an online event or conference with registration, participant access, schedules, streamed sessions and chat.",
+      "intro": "We build web platforms for online events and conferences. Participants can register, find the schedule and get into the right session from one place.",
+      "scope": [
+        "Registration, schedules and participant access rules.",
+        "Embed a stream, add chat, collect questions and support interactions the organisers need.",
+        "Organiser access, exports and integration with existing registration or streaming services."
+      ],
+      "estimate": "To scope the project, share the event date, format, expected number of participants, access rules and the tools you already use.",
+      "cta": "Describe your event"
+    }
+  }
+]

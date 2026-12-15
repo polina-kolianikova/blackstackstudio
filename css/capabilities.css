@@ -1,0 +1,8 @@
+.catalogue-nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; padding: 0; list-style: none; }
+.catalogue-nav li { margin: 0; padding: 0; }
+.capabilities { margin-block: 3rem; }
+.capabilities dl, .industry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem 2rem; }
+.capabilities dl > div, .industry-grid > div { border-top: 1px solid currentColor; padding-top: .65rem; scroll-margin-top: 5rem; }
+.capabilities dt, .industry-grid h3 { font-weight: 650; font-size: 1.05rem; margin: 0; }
+.capabilities dd, .industry-grid p { margin: .35rem 0 0; }
+.home-services .catalogue-nav { margin: 1rem 0 2rem; }

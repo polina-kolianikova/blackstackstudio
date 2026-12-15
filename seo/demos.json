@@ -1,0 +1,112 @@
+[
+  {
+    "title": "Стоматология",
+    "url": "https://t.me/demo_dentall_bot",
+    "scenario": "Сценарии: Записаться на приём; Перенести или отменить; Вопрос администратору.",
+    "en": "Dental practice",
+    "ru": "Стоматология",
+    "formats": {
+      "ru": "Записаться на приём, Перенести или отменить, Вопрос администратору.",
+      "en": "Request an appointment, reschedule or cancel, or ask reception a question."
+    }
+  },
+  {
+    "title": "Медицинская клиника",
+    "url": "https://t.me/demo_medicc_bot",
+    "scenario": "Сценарии: Оставить заявку на приём; Уточнить программу; Вопрос о документах.",
+    "en": "Medical clinic",
+    "ru": "Медицинская клиника",
+    "formats": {
+      "ru": "Оставить заявку на приём, Уточнить программу, Вопрос о документах.",
+      "en": "Request a visit, ask about a programme or check which administrative documents you need."
+    }
+  },
+  {
+    "title": "Груминг-салон",
+    "url": "https://t.me/demo_gruming_bot",
+    "scenario": "Сценарии: Записать питомца; Первое знакомство; Записать двух питомцев.",
+    "en": "Pet grooming salon",
+    "ru": "Груминг-салон",
+    "formats": {
+      "ru": "Записать питомца, Первое знакомство, Записать двух питомцев.",
+      "en": "Request a grooming appointment, plan an introductory visit or book for two pets."
+    }
+  },
+  {
+    "title": "Цветочная мастерская",
+    "url": "https://t.me/demo_flowerss_bot",
+    "scenario": "Сценарии: Заказать из каталога; Собрать свой букет; Оформить событие.",
+    "en": "Florist",
+    "ru": "Цветочная мастерская",
+    "formats": {
+      "ru": "Заказать из каталога, Собрать свой букет, Оформить событие.",
+      "en": "Pick a bouquet, request a custom arrangement or enquire about an event."
+    }
+  },
+  {
+    "title": "Салон красоты",
+    "url": "https://t.me/demo_beautyy_salon_bot",
+    "scenario": "Сценарии: Записаться на услугу; Образ к событию; Подарочный сертификат.",
+    "en": "Beauty salon",
+    "ru": "Салон красоты",
+    "formats": {
+      "ru": "Записаться на услугу, Образ к событию, Подарочный сертификат.",
+      "en": "Request a salon appointment, discuss event styling or enquire about a gift voucher."
+    }
+  },
+  {
+    "title": "Кафе",
+    "url": "https://t.me/demo_cafee_bot",
+    "scenario": "Сценарии: Столик; Заказ с собой; Мероприятие.",
+    "en": "Café",
+    "ru": "Кафе",
+    "formats": {
+      "ru": "Столик, Заказ с собой, Мероприятие.",
+      "en": "Request a table, place a takeaway enquiry or ask about an event."
+    }
+  },
+  {
+    "title": "Автосервис",
+    "url": "https://t.me/demo_car_rental_bot",
+    "scenario": "Сценарии: Записаться в сервис; Оценить стоимость; Уточнить статус ремонта.",
+    "en": "Car repair shop",
+    "ru": "Автосервис",
+    "formats": {
+      "ru": "Записаться в сервис, Оценить стоимость, Уточнить статус ремонта.",
+      "en": "Ask for an appointment or cost estimate, or request an update on a repair."
+    }
+  },
+  {
+    "title": "Фитнес-студия",
+    "url": "https://t.me/demo_fitnesss_bot",
+    "scenario": "Сценарии: Пробное занятие; Выбрать абонемент; Персональная тренировка.",
+    "en": "Fitness studio",
+    "ru": "Фитнес-студия",
+    "formats": {
+      "ru": "Пробное занятие, Выбрать абонемент, Персональная тренировка.",
+      "en": "Request a trial class, choose a membership or ask about personal training."
+    }
+  },
+  {
+    "title": "Учебный центр",
+    "url": "https://t.me/demo_studyy_bot",
+    "scenario": "Сценарии: Пробный урок; Подобрать курс; Обучение команды.",
+    "en": "Training centre",
+    "ru": "Учебный центр",
+    "formats": {
+      "ru": "Пробный урок, Подобрать курс, Обучение команды.",
+      "en": "Request a trial lesson, find the right course or ask about team training."
+    }
+  },
+  {
+    "title": "Клининговая компания",
+    "url": "https://t.me/demo_clleaning_bot",
+    "scenario": "Сценарии: Уборка квартиры; После ремонта; Уборка офиса.",
+    "en": "Cleaning company",
+    "ru": "Клининговая компания",
+    "formats": {
+      "ru": "Уборка квартиры, После ремонта, Уборка офиса.",
+      "en": "Request home cleaning, post-renovation cleaning or office cleaning."
+    }
+  }
+]

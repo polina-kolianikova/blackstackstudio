@@ -7,7 +7,7 @@ const vm = require("node:vm");
 const source = fs.readFileSync(path.join(__dirname, "../js/site.js"), "utf8");
 const key = "bs_instagram_attribution_v1";
 const origin = "https://blackstackstudio.com";
-const instagramBot = "https://t.me/blackstackstudio_bot?start=instagram_profile";
+const instagramBot = "https://t.me/blackstackstudio_bot?start=web_ru_home_contact_ig";
 
 function visit(route, { lang = "ru", store = new Map(), blocked = false, links = [], consent = true } = {}) {
     const location = new URL(route, origin);
@@ -88,18 +88,18 @@ test("profile entry preserves generic source through proof, services and languag
     assert.deepEqual(Object.keys(stored).sort(), ["at", "source"]);
     assert.equal(stored.source, "instagram_profile");
     const second = visit(serviceUrl.href, { store: first.store, links: [{ href: "/uk/services/automation-ai/" }] });
-    assert.equal(second.bot("hero"), instagramBot);
+    assert.equal(second.bot("hero"), "https://t.me/blackstackstudio_bot?start=web_ru_web-development_hero_ig");
     assert.equal(JSON.parse(first.store.get(key)).at, stored.at);
-    assert.equal(visit(second.anchors[0].href, { lang: "uk", store: new Map() }).bot(), instagramBot);
-    assert.equal(visit("/design/", { store: first.store }).bot(), instagramBot);
+    assert.equal(visit(second.anchors[0].href, { lang: "uk", store: new Map() }).bot(), "https://t.me/blackstackstudio_bot?start=web_uk_automation-ai_contact_ig");
+    assert.equal(visit("/design/", { store: first.store }).bot(), "https://t.me/blackstackstudio_bot?start=web_ru_design_contact_ig");
 });
 
 test("disabled storage still preserves the source in actual internal hrefs", () => {
     const first = visit("/instagram", { blocked: true, links: [{ href: "/en/" }] });
     assert.equal(first.bot(), instagramBot);
     const second = visit(first.anchors[0].href, { blocked: true, lang: "en", links: [{ href: "/en/services/custom-software/" }] });
-    assert.equal(second.bot("nav"), instagramBot);
-    assert.equal(visit(second.anchors[0].href, { blocked: true, lang: "en" }).bot("contact"), instagramBot);
+    assert.equal(second.bot("nav"), "https://t.me/blackstackstudio_bot?start=web_en_home_nav_ig");
+    assert.equal(visit(second.anchors[0].href, { blocked: true, lang: "en" }).bot("contact"), "https://t.me/blackstackstudio_bot?start=web_en_custom-software_contact_ig");
 });
 
 test("arbitrary campaign values never enter the payload, stored record or inherited UTM", () => {
@@ -156,7 +156,7 @@ test("real managed CTA receives the fixed payload and public manager remains sep
         { href: "https://t.me/blackstackstudio_bot?start=web_ru_home_nav", "data-bot-link": "nav" },
         { href: "https://t.me/blackstack_manager2", "data-tg-link": "" },
     ] });
-    assert.equal(page.anchors[0].href, instagramBot);
+    assert.equal(page.anchors[0].href, "https://t.me/blackstackstudio_bot?start=web_ru_home_nav_ig");
     assert.equal(page.anchors[1].href, "https://t.me/blackstack_manager2");
     assert.match(new URL(page.bot()).searchParams.get("start"), /^[A-Za-z0-9_-]{1,64}$/);
 });

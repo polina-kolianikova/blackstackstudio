@@ -37,10 +37,12 @@ class FunnelTests(unittest.TestCase):
                 self.assertIn("blackstackstudio_bot", page.select_one(".nav__cta")["href"])
                 self.assertEqual([link["href"] for link in page.select("#projects a[data-project-title]")],
                                  [item["url"] for item in projects])
-                self.assertFalse(page.select("#services a[href*='/cases/']"))
+                self.assertFalse(page.select("#services a[href$='/cases/js-english/']"))
+                if prefix in ("", "en/"):
+                    self.assertIsNotNone(page.select_one(f"#services a[href='/{prefix}cases/']"))
 
     def test_new_services_use_bot_as_primary_contact(self):
-        landings = json.loads((ROOT / "seo/landing-pages.json").read_text(encoding="utf-8"))
+        landings = json.loads((ROOT / "seo/landing-pages.json").read_text(encoding="utf-8")) + json.loads((ROOT / "seo/new-offers.json").read_text(encoding="utf-8-sig"))
         for landing in landings:
             for lang in ("ru", "en"):
                 prefix = "" if lang == "ru" else f"{lang}/"

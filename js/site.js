@@ -71,7 +71,6 @@ function decorateInternalLinks(attribution) {
 }
 
 function enquiryUrl(source = "contact", botRoute, botPosition) {
-    if (instagramAttribution()) return `https://t.me/${SITE.bot}?start=${INSTAGRAM_SOURCE}`;
     if (source === 'instagram') source = 'contact';
     const lang = ["ru", "en", "uk", "ka"].includes(document.documentElement.lang)
         ? document.documentElement.lang : "ru";
@@ -79,7 +78,10 @@ function enquiryUrl(source = "contact", botRoute, botPosition) {
         ? window.location.pathname.split("/services/")[1].split("/")[0]
         : window.location.pathname.includes("/design/") ? "design"
         : window.location.pathname.includes("/montage/") ? "video" : "home";
-    const payload = `web_${lang}_${botRoute || route}_${botPosition || source}`.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
+    const tag = instagramAttribution() ? "_ig" : "";
+    const position = /^[a-z-]+_(nav|hero|contact|footer)$/.test(botPosition || "")
+        ? botPosition : (["nav", "hero", "contact", "footer"].includes(source) ? source : "contact");
+    const payload = `web_${lang}_${botRoute || route}_${position}${tag}`;
     return `https://t.me/${SITE.bot}?start=${payload}`;
 }
 

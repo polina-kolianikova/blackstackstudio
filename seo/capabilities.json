@@ -1,0 +1,806 @@
+[
+  {
+    "id": "starter-landing",
+    "page": "landing-pages",
+    "ru": [
+      "Простой лендинг",
+      "Страница об одной услуге или продукте, с примерами, условиями и кнопкой связи."
+    ],
+    "en": [
+      "Basic landing page",
+      "A single page for one service or product, with the offer, examples and a way to get in touch."
+    ]
+  },
+  {
+    "id": "custom-landing",
+    "page": "landing-pages",
+    "ru": [
+      "Лендинг с индивидуальным дизайном",
+      "Страница для рекламы, запуска продукта или продвижения услуги. Подготовим дизайн под бренд и настроим нужные формы."
+    ],
+    "en": [
+      "Custom-designed landing page",
+      "A branded campaign or launch page, with custom design and the forms needed to capture enquiries."
+    ]
+  },
+  {
+    "id": "company-website",
+    "page": "corporate-websites",
+    "ru": [
+      "Сайт компании",
+      "Сайт с услугами, работами и контактами. Команда может обновлять тексты и изображения через панель управления."
+    ],
+    "en": [
+      "Company website",
+      "A site for your services, work and contact details, with a content editor for your team."
+    ]
+  },
+  {
+    "id": "product-catalogue",
+    "page": "web-development",
+    "ru": [
+      "Сайт-каталог",
+      "Каталог товаров или услуг с категориями и фильтрами. Посетитель выбирает позиции и отправляет запрос на заказ или расчёт."
+    ],
+    "en": [
+      "Product catalogue website",
+      "A searchable catalogue for products or services, with filters and a way to request an order or quote."
+    ]
+  },
+  {
+    "id": "online-store",
+    "page": "ecommerce-development",
+    "ru": [
+      "Интернет-магазин",
+      "Магазин на подходящей платформе с карточками товаров, корзиной, оплатой и доставкой."
+    ],
+    "en": [
+      "Online store",
+      "An online store on a suitable platform, with product pages, cart, payment and delivery options."
+    ]
+  },
+  {
+    "id": "website-redesign",
+    "page": "website-maintenance",
+    "ru": [
+      "Обновление существующего сайта",
+      "Обновим дизайн, меню, формы и мобильные версии страниц на существующей платформе."
+    ],
+    "en": [
+      "Existing website redesign",
+      "Refresh the design, navigation, forms and mobile layouts on your current platform."
+    ]
+  },
+  {
+    "id": "website-localization",
+    "page": "web-development",
+    "ru": [
+      "Дополнительный язык сайта",
+      "Добавим язык и переведём интерфейс страниц и форм по согласованным текстам. Настроим отдельные адреса и переключение языка."
+    ],
+    "en": [
+      "Additional website language",
+      "Add a language with localized pages and forms, separate URLs and a language switcher."
+    ]
+  },
+  {
+    "id": "website-calculator",
+    "page": "web-development",
+    "ru": [
+      "Калькулятор стоимости или анкета",
+      "Посетитель отвечает на вопросы и получает предварительный расчёт или отправляет данные сотруднику."
+    ],
+    "en": [
+      "Website quote calculator or questionnaire",
+      "Turn the answers to a few questions into an estimate or send the details to your team for a quote."
+    ]
+  },
+  {
+    "id": "telegram-enquiry-bot",
+    "page": "telegram-bots",
+    "ru": [
+      "Telegram-бот для заявок",
+      "Бот задаёт вопросы, собирает контакт и передаёт заявку сотруднику."
+    ],
+    "en": [
+      "Telegram enquiry bot",
+      "A bot that asks the right questions, collects contact details and sends the enquiry to a team member."
+    ]
+  },
+  {
+    "id": "industry-telegram-bot",
+    "page": "telegram-bots",
+    "ru": [
+      "Отраслевой Telegram-бот",
+      "Настроим сценарий под задачи клиники, салона, кафе, сервиса или учебного центра."
+    ],
+    "en": [
+      "Telegram bot for your industry",
+      "A bot adapted to the day-to-day needs of a clinic, salon, café, repair shop or learning centre."
+    ]
+  },
+  {
+    "id": "bot-update-migration",
+    "page": "telegram-bots",
+    "ru": [
+      "Доработка или перенос бота",
+      "Изменим меню и сценарии действующего бота или перенесём его на другой аккаунт по согласованным правилам."
+    ],
+    "en": [
+      "Bot updates and migration",
+      "Update an existing bot's menus and flows or move it to another account with an agreed handover."
+    ]
+  },
+  {
+    "id": "appointment-bot",
+    "page": "telegram-bots",
+    "ru": [
+      "Telegram-бот для онлайн-записи",
+      "Клиент выбирает свободное время и получает напоминание. Запись передаётся в календарь, если он поддерживает интеграцию."
+    ],
+    "en": [
+      "Telegram appointment bot",
+      "Customers select an available slot and receive a reminder. Bookings sync with your calendar where it supports integration."
+    ]
+  },
+  {
+    "id": "telegram-store-bot",
+    "page": "telegram-bots",
+    "ru": [
+      "Бот-магазин с корзиной",
+      "Покупатель выбирает позиции и количество в Telegram, а бот собирает заказ для передачи сотруднику или в систему учёта."
+    ],
+    "en": [
+      "Telegram store bot with cart",
+      "Customers choose products and quantities in Telegram. The bot passes the order to your team or order system."
+    ]
+  },
+  {
+    "id": "bot-payment-integration",
+    "page": "telegram-bots",
+    "ru": [
+      "Подключение оплаты в готовом боте",
+      "Добавим разовую оплату товара, услуги или участия через платёжный сервис, подходящий для вашего рынка."
+    ],
+    "en": [
+      "Payment integration for an existing bot",
+      "Add one-off payments for goods, services or event access through a provider available in your market."
+    ]
+  },
+  {
+    "id": "paid-community-bot",
+    "page": "telegram-bots",
+    "ru": [
+      "Бот для платного клуба или подписки",
+      "Бот проверяет оплату, открывает доступ в закрытое сообщество и учитывает срок подписки."
+    ],
+    "en": [
+      "Paid community and subscription bot",
+      "Check payment, grant access to a private community and manage subscription expiry."
+    ]
+  },
+  {
+    "id": "telegram-mini-app",
+    "page": "telegram-bots",
+    "ru": [
+      "Мини-приложение в Telegram",
+      "Каталог, форма заказа, запись или простой кабинет с полноценными экранами внутри Telegram."
+    ],
+    "en": [
+      "Telegram Mini App development",
+      "Build a catalogue, order form, booking flow or customer portal that opens inside Telegram."
+    ]
+  },
+  {
+    "id": "staff-request-bot",
+    "page": "telegram-bots",
+    "ru": [
+      "Бот для сотрудников",
+      "Сотрудники подают заявки, получают уведомления и проверяют статус задачи в Telegram."
+    ],
+    "en": [
+      "Telegram bot for staff requests",
+      "Let staff submit internal requests, check status and get updates in Telegram."
+    ]
+  },
+  {
+    "id": "whatsapp-automation",
+    "page": "messenger-automation",
+    "ru": [
+      "Автоматизация WhatsApp Business",
+      "Обработаем входящие обращения, настроим ответы на типовые вопросы и сбор заявок через официальный бизнес-аккаунт в рамках доступных возможностей."
+    ],
+    "en": [
+      "WhatsApp Business automation",
+      "Use an official business account to answer common questions and capture enquiries within WhatsApp's supported features."
+    ]
+  },
+  {
+    "id": "instagram-automation",
+    "page": "messenger-automation",
+    "ru": [
+      "Автоматизация Instagram",
+      "Настроим обработку доступных сообщений и комментариев профессионального аккаунта. Подходящие обращения передадим сотруднику."
+    ],
+    "en": [
+      "Instagram automation",
+      "Process supported messages and comments from a professional account and route relevant enquiries to your team."
+    ]
+  },
+  {
+    "id": "service-integration",
+    "page": "data-and-reporting",
+    "ru": [
+      "Интеграция двух сервисов",
+      "Настроим передачу данных между сервисами через доступные API. Например, заказ может создать запись в системе учёта."
+    ],
+    "en": [
+      "Integration between two services",
+      "Connect two systems through their available APIs, for example to create a record when a new order arrives."
+    ]
+  },
+  {
+    "id": "crm-setup",
+    "page": "data-and-reporting",
+    "ru": [
+      "Настройка готовой CRM",
+      "Настроим клиентов, сделки, задачи и ответственных в выбранной CRM, чтобы команде было видно, на каком этапе каждая заявка."
+    ],
+    "en": [
+      "CRM setup",
+      "Configure contacts, deal stages, tasks and ownership in your existing CRM."
+    ]
+  },
+  {
+    "id": "operational-spreadsheets",
+    "page": "data-and-reporting",
+    "ru": [
+      "Рабочие таблицы и отчёты",
+      "Подготовим таблицы для заказов, задач или расходов с фильтрами и понятными итогами."
+    ],
+    "en": [
+      "Operational spreadsheets and reports",
+      "Build spreadsheets for orders, tasks or expenses, with practical filters and summaries."
+    ]
+  },
+  {
+    "id": "document-generation",
+    "page": "data-and-reporting",
+    "ru": [
+      "Автоматическое создание документов",
+      "Счета, договоры, акты и предложения заполняются по вашим шаблонам из данных клиента и заказа."
+    ],
+    "en": [
+      "Document generation",
+      "Generate invoices, contracts, acceptance forms or proposals from client and order data using your templates."
+    ]
+  },
+  {
+    "id": "automated-reminders",
+    "page": "automation-ai",
+    "ru": [
+      "Напоминания и уведомления",
+      "Система сообщает о записи, оплате, задаче или изменении заказа по заранее согласованным правилам."
+    ],
+    "en": [
+      "Automated reminders and notifications",
+      "Send reminders and updates for appointments, payments, tasks or order changes under rules you define."
+    ]
+  },
+  {
+    "id": "public-data-export",
+    "page": "data-and-reporting",
+    "ru": [
+      "Сбор и выгрузка открытых данных",
+      "Соберём разрешённые к использованию сведения из публичных источников в таблицу для анализа или каталога."
+    ],
+    "en": [
+      "Public data collection and export",
+      "Collect permitted information from public sources and export it to a structured dataset for analysis or a catalogue."
+    ]
+  },
+  {
+    "id": "business-dashboard",
+    "page": "data-and-reporting",
+    "ru": [
+      "Панель показателей бизнеса",
+      "Соберём продажи, заявки или выполнение задач в одной панели с фильтрами и графиками."
+    ],
+    "en": [
+      "Business dashboard",
+      "View sales, enquiries or task progress in one dashboard with filters and charts."
+    ]
+  },
+  {
+    "id": "cross-system-reporting",
+    "page": "data-and-reporting",
+    "ru": [
+      "Сводный отчёт из нескольких систем",
+      "Объединим данные сайта, CRM и других сервисов и согласуем единые правила расчёта показателей."
+    ],
+    "en": [
+      "Reporting across several systems",
+      "Combine data from your site, CRM and other tools using consistent metric definitions."
+    ]
+  },
+  {
+    "id": "data-migration-cleanup",
+    "page": "data-and-reporting",
+    "ru": [
+      "Перенос и очистка данных",
+      "Перенесём клиентов, заказы или товары в новую систему. Дубли и ошибки обработаем по согласованным правилам."
+    ],
+    "en": [
+      "Data migration and cleanup",
+      "Move customer, order or product records to a new system and handle duplicates and errors using agreed rules."
+    ]
+  },
+  {
+    "id": "knowledge-base-assistant",
+    "page": "ai-assistants",
+    "ru": [
+      "ИИ-помощник по материалам компании",
+      "Помощник отвечает на вопросы об услугах и правилах компании и указывает, на какие документы опирается."
+    ],
+    "en": [
+      "AI knowledge base assistant",
+      "Answer questions about services and policies and link back to the relevant source documents."
+    ]
+  },
+  {
+    "id": "ai-enquiry-routing",
+    "page": "ai-assistants",
+    "ru": [
+      "Разбор и распределение обращений с ИИ",
+      "ИИ выделяет тему и важные детали обращения и предлагает ответственного по настроенным правилам."
+    ],
+    "en": [
+      "AI enquiry triage and routing",
+      "Identify the subject and important details of an enquiry and suggest who should handle it."
+    ]
+  },
+  {
+    "id": "ai-reply-drafts",
+    "page": "ai-assistants",
+    "ru": [
+      "ИИ для черновиков ответов клиентам",
+      "Сотрудник получает черновик с учётом контекста и правил компании, проверяет и отправляет ответ самостоятельно."
+    ],
+    "en": [
+      "AI drafts for customer replies",
+      "Prepare draft replies using the enquiry and company policies, ready for a team member to review and send."
+    ]
+  },
+  {
+    "id": "ai-document-extraction",
+    "page": "ai-assistants",
+    "ru": [
+      "Извлечение данных из документов с ИИ",
+      "Извлечём нужные поля из документов в таблицу и отметим значения, которые требуют проверки."
+    ],
+    "en": [
+      "AI document data extraction",
+      "Extract selected fields into a table and flag values that need human review."
+    ]
+  },
+  {
+    "id": "ai-meeting-notes",
+    "page": "ai-assistants",
+    "ru": [
+      "Расшифровка встреч и список задач",
+      "Из записи встречи подготовим расшифровку, краткое содержание и список договорённостей для проверки командой."
+    ],
+    "en": [
+      "Meeting transcription and action items",
+      "Turn meeting recordings into transcripts, summaries and action items for the team to review."
+    ]
+  },
+  {
+    "id": "ai-content-drafting",
+    "page": "ai-assistants",
+    "ru": [
+      "ИИ для подготовки контента",
+      "Настроим черновики текстов о товарах, услугах или событиях с учётом правил вашего бренда."
+    ],
+    "en": [
+      "AI content drafting",
+      "Draft copy for products, services or events using your brand guidelines."
+    ]
+  },
+  {
+    "id": "ai-voice-pilot",
+    "page": "ai-assistants",
+    "ru": [
+      "Пилот голосового ИИ-помощника",
+      "Проверим один телефонный сценарий. Помощник отвечает на простые организационные вопросы, собирает контакт и передаёт разговор сотруднику."
+    ],
+    "en": [
+      "Voice AI assistant pilot",
+      "Test one call flow for routine administrative questions, contact capture and handoff to a team member."
+    ]
+  },
+  {
+    "id": "ai-product-integration",
+    "page": "ai-assistants",
+    "ru": [
+      "ИИ в готовом приложении или сервисе",
+      "Добавим чат-помощника, обработку документов или генерацию материалов в продукт, который уже работает."
+    ],
+    "en": [
+      "AI integration for an existing product",
+      "Add an assistant, document processing or content generation to the product you already run."
+    ]
+  },
+  {
+    "id": "clickable-prototype",
+    "page": "mvp-development",
+    "ru": [
+      "Кликабельный прототип идеи",
+      "Свяжем экраны в интерактивный макет, чтобы проверить сценарий будущего продукта до разработки."
+    ],
+    "en": [
+      "Clickable product prototype",
+      "Link screens into an interactive prototype so you can test the main flow before development."
+    ]
+  },
+  {
+    "id": "browser-application",
+    "page": "custom-software",
+    "ru": [
+      "Веб-приложение",
+      "Сервис с входом в аккаунт для рабочих задач, заказов или записи. Открывается в браузере на компьютере и телефоне."
+    ],
+    "en": [
+      "Web application development",
+      "Build a browser-based service for operations, orders or appointments, with account access on desktop and mobile."
+    ]
+  },
+  {
+    "id": "mobile-mvp",
+    "page": "mobile-app-development",
+    "ru": [
+      "Первая версия мобильного приложения",
+      "Приложение для iOS и Android с одной ключевой функцией для проверки и запуска идеи."
+    ],
+    "en": [
+      "Mobile app MVP",
+      "Start with the core feature on iOS and Android to test the idea with real users."
+    ]
+  },
+  {
+    "id": "customer-mobile-app",
+    "page": "mobile-app-development",
+    "ru": [
+      "Мобильное приложение для клиентов бизнеса",
+      "Клиенты видят услуги или заказы, пользуются профилем и получают нужные уведомления."
+    ],
+    "en": [
+      "Customer-facing mobile app",
+      "Give customers a place to view services or orders, manage their profile and get relevant notifications."
+    ]
+  },
+  {
+    "id": "account-based-service",
+    "page": "custom-software",
+    "ru": [
+      "Онлайн-сервис с личными кабинетами",
+      "Соберём сервис с аккаунтами клиентов и сотрудников, ролями и правами доступа к нужным действиям."
+    ],
+    "en": [
+      "Online service with user accounts",
+      "Build a service with customer and staff accounts, roles and access to the right workflows."
+    ]
+  },
+  {
+    "id": "custom-crm",
+    "page": "custom-software",
+    "ru": [
+      "CRM или внутренняя система под бизнес",
+      "Разработаем систему для клиентов, сделок, задач и документов по вашим рабочим правилам."
+    ],
+    "en": [
+      "Custom CRM or internal system",
+      "Build software for customer records, deals, tasks and documents around the way your team works."
+    ]
+  },
+  {
+    "id": "online-event-platform",
+    "page": "event-platforms",
+    "ru": [
+      "Онлайн-платформа мероприятия",
+      "Участники получают доступ к событию, смотрят эфир, общаются в чате и участвуют в интерактивных сессиях."
+    ],
+    "en": [
+      "Online event platform",
+      "Give attendees access to an event, livestream, chat and interactive sessions in one place."
+    ]
+  },
+  {
+    "id": "partner-portal",
+    "page": "custom-software",
+    "ru": [
+      "Кабинет для партнёров и оптовых клиентов",
+      "Партнёры открывают каталог, отправляют заявки и смотрят документы и статусы заказов в одном месте."
+    ],
+    "en": [
+      "Partner and wholesale portal",
+      "Let partners browse your catalogue, submit requests and find documents and order updates in one place."
+    ]
+  },
+  {
+    "id": "desktop-software",
+    "page": "custom-software",
+    "ru": [
+      "Программа для компьютера",
+      "Устанавливаемая программа для расчётов, работы с файлами или другого повторяющегося процесса."
+    ],
+    "en": [
+      "Desktop software",
+      "Build an installable tool for calculations, file processing or other repeatable work."
+    ]
+  },
+  {
+    "id": "game-prototype",
+    "page": "mvp-development",
+    "ru": [
+      "Игровой прототип",
+      "Соберём тестовую версию игры, чтобы проверить основную механику до полноценной разработки."
+    ],
+    "en": [
+      "Playable game prototype",
+      "Build a playable version to test the core mechanic before full production."
+    ]
+  },
+  {
+    "id": "bug-fixing",
+    "page": "website-maintenance",
+    "ru": [
+      "Исправление ошибки на сайте или в приложении",
+      "Разберём конкретный сбой, исправим причину и повторим сценарий, который раньше не работал."
+    ],
+    "en": [
+      "Website or application bug fix",
+      "Investigate a specific issue, fix its cause and retest the flow that was failing."
+    ]
+  },
+  {
+    "id": "technical-audit",
+    "page": "website-maintenance",
+    "ru": [
+      "Техническая диагностика проекта",
+      "Проверим проблемный участок сайта или приложения и подготовим список исправлений с оценкой работ."
+    ],
+    "en": [
+      "Technical project audit",
+      "Investigate the affected part of a site or application and provide a list of fixes with estimates."
+    ]
+  },
+  {
+    "id": "hosting-migration",
+    "page": "website-maintenance",
+    "ru": [
+      "Перенос сайта на другой хостинг",
+      "Перенесём сайт, настроим окружение и проверим адреса, контент, формы и основные функции."
+    ],
+    "en": [
+      "Website hosting migration",
+      "Move your site to a new host and check URLs, content, forms and essential functions."
+    ]
+  },
+  {
+    "id": "technical-seo",
+    "page": "website-maintenance",
+    "ru": [
+      "Техническая подготовка сайта к поиску",
+      "Проверим доступность страниц для обхода, карту сайта, канонические URL, перенаправления и метаданные."
+    ],
+    "en": [
+      "Technical SEO setup",
+      "Review crawlability, the sitemap, canonical URLs, redirects and page metadata."
+    ]
+  },
+  {
+    "id": "monthly-maintenance",
+    "page": "website-maintenance",
+    "ru": [
+      "Техническое сопровождение",
+      "Регулярные обновления, небольшие исправления и проверки работающего проекта по согласованному объёму."
+    ],
+    "en": [
+      "Ongoing technical maintenance",
+      "Agree a maintenance scope for updates, small fixes and regular checks on a live project."
+    ]
+  },
+  {
+    "id": "logo-design",
+    "page": "design",
+    "ru": [
+      "Логотип",
+      "Подготовим знак или написание названия и файлы для сайта, соцсетей и печати."
+    ],
+    "en": [
+      "Logo design",
+      "Create a symbol or wordmark with files for web, social profiles and print."
+    ]
+  },
+  {
+    "id": "brand-identity",
+    "page": "design",
+    "ru": [
+      "Фирменный стиль",
+      "Согласуем логотип, палитру, шрифты и примеры применения, чтобы бренд выглядел единообразно."
+    ],
+    "en": [
+      "Brand identity",
+      "Develop a consistent visual identity with a logo, palette, typography and practical examples."
+    ]
+  },
+  {
+    "id": "website-design",
+    "page": "design",
+    "ru": [
+      "Дизайн сайта",
+      "Подготовим макеты страниц и мобильных версий для передачи разработчику."
+    ],
+    "en": [
+      "Website design",
+      "Design desktop and mobile page layouts ready for a developer to build."
+    ]
+  },
+  {
+    "id": "application-interface-design",
+    "page": "design",
+    "ru": [
+      "Дизайн приложения или личного кабинета",
+      "Проработаем экраны, поля, действия и состояния ошибок. Подготовим макеты для разработки."
+    ],
+    "en": [
+      "App and portal UI design",
+      "Design screens, fields, actions and error states, and prepare the layouts for development."
+    ]
+  },
+  {
+    "id": "presentation-and-proposal-design",
+    "page": "design",
+    "ru": [
+      "Дизайн презентации или коммерческого предложения",
+      "Оформим готовый материал для знакомства с проектом или отправки заказчику."
+    ],
+    "en": [
+      "Presentation and proposal design",
+      "Design a presentation or proposal that explains the project and is ready to share with a customer."
+    ]
+  },
+  {
+    "id": "advertising-graphics",
+    "page": "design",
+    "ru": [
+      "Рекламные макеты",
+      "Подготовим графику для рекламы и социальных сетей в визуальном стиле бренда."
+    ],
+    "en": [
+      "Advertising graphics",
+      "Create graphics for ads and social channels in your brand's visual style."
+    ]
+  },
+  {
+    "id": "product-listing-design",
+    "page": "design",
+    "ru": [
+      "Дизайн карточки товара",
+      "Разложим фотографии, характеристики и преимущества товара по изображениям для магазина или маркетплейса."
+    ],
+    "en": [
+      "Product listing graphics",
+      "Turn photos, specifications and benefits into listing images for an online shop or marketplace."
+    ]
+  },
+  {
+    "id": "print-and-packaging-design",
+    "page": "design",
+    "ru": [
+      "Упаковка, меню или буклет",
+      "Оформим печатный макет и подготовим файл по требованиям производителя или типографии."
+    ],
+    "en": [
+      "Packaging, menu and brochure design",
+      "Create print artwork and prepare files to your printer's or manufacturer's specifications."
+    ]
+  },
+  {
+    "id": "brand-mascot",
+    "page": "design",
+    "ru": [
+      "Персонаж или маскот бренда",
+      "Разработаем персонажа для сайта, соцсетей, упаковки или рекламных материалов."
+    ],
+    "en": [
+      "Brand character and mascot design",
+      "Design a character for a website, social channels, packaging or promotional material."
+    ]
+  },
+  {
+    "id": "brand-stickers-and-emoji",
+    "page": "design",
+    "ru": [
+      "Стикеры и эмодзи",
+      "Подготовим набор изображений для бренда или сообщества в едином стиле."
+    ],
+    "en": [
+      "Branded stickers and emoji",
+      "Create a consistent set of illustrations for a brand or community."
+    ]
+  },
+  {
+    "id": "short-social-video",
+    "page": "montage",
+    "ru": [
+      "Короткий ролик для соцсетей",
+      "Смонтируем короткое видео из ваших материалов с субтитрами и обработкой звука."
+    ],
+    "en": [
+      "Short social video",
+      "Edit your footage into a short video with captions and basic audio cleanup."
+    ]
+  },
+  {
+    "id": "short-video-series",
+    "page": "montage",
+    "ru": [
+      "Пакет коротких роликов",
+      "Соберём серию коротких видео в одном стиле из готовых исходников."
+    ],
+    "en": [
+      "Short-form video package",
+      "Make a batch of short videos from supplied footage in a consistent style."
+    ]
+  },
+  {
+    "id": "long-form-video-editing",
+    "page": "montage",
+    "ru": [
+      "Монтаж YouTube, интервью и подкастов",
+      "Смонтируем выпуск, обработаем звук и цвет, добавим титры."
+    ],
+    "en": [
+      "YouTube, interview and podcast editing",
+      "Edit a complete episode, with audio and colour adjustments and titles."
+    ]
+  },
+  {
+    "id": "two-dimensional-animation",
+    "page": "montage",
+    "ru": [
+      "2D-анимация и объясняющие ролики",
+      "Анимированная графика показывает, как работает продукт, услуга или процесс."
+    ],
+    "en": [
+      "2D animation and explainer videos",
+      "Use animated graphics to show how a product, service or process works."
+    ]
+  },
+  {
+    "id": "three-dimensional-animation",
+    "page": "montage",
+    "ru": [
+      "3D-визуализация и короткая 3D-анимация",
+      "Подготовим изображение или короткую анимацию объекта в объёмной сцене со светом и движением."
+    ],
+    "en": [
+      "3D visualization and short 3D animation",
+      "Create a render or short animation of an object in a 3D scene with lighting and motion."
+    ]
+  },
+  {
+    "id": "ai-visual-video",
+    "page": "montage",
+    "ru": [
+      "Видео с нейросетными визуалами",
+      "Подготовим сгенерированные сцены, соберём ролик и настроим звук."
+    ],
+    "en": [
+      "Video with AI-generated visuals",
+      "Generate visual scenes, edit them into a video and add sound."
+    ]
+  }
+]

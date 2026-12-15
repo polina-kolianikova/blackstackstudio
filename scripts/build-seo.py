@@ -4,18 +4,29 @@ import re
 import subprocess
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from bs4 import BeautifulSoup, NavigableString
+
+import public_catalogue as catalogue
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://blackstackstudio.com"
 LANGS = ("ru", "en", "uk", "ka")
 LOCALES = {"ru": "ru_RU", "en": "en_US", "uk": "uk_UA", "ka": "ka_GE"}
 SERVICES = json.loads((ROOT / "seo/services.json").read_text(encoding="utf-8"))
-LANDINGS = json.loads((ROOT / "seo/landing-pages.json").read_text(encoding="utf-8"))
+LANDINGS = json.loads((ROOT / "seo/landing-pages.json").read_text(encoding="utf-8")) + catalogue.OFFERS
+FUNNEL_ENDPOINT = json.loads((ROOT / "seo/funnel.json").read_text(encoding="utf-8"))["endpoint"]
+CASES = json.loads((ROOT / "seo/cases.json").read_text(encoding="utf-8"))
 CATALOGUE = json.loads((ROOT / "seo/catalogue.json").read_text(encoding="utf-8"))
 MANAGER = "https://t.me/blackstack_manager2"
+CASE_LABELS = {
+    "ru": ("Пример работы", "Сценарий", "Написать менеджеру"),
+    "en": ("Related project", "How it works", "Message the team"),
+    "uk": ("Приклад роботи", "Сценарій", "Написати менеджеру"),
+    "ka": ("პროექტის მაგალითი", "სცენარი", "მენეჯერს მისწერეთ"),
+}
 COMMERCIAL = {
     "ru": ("Контакт менеджера", "Оставить заявку", "Услуги", "Частые вопросы"),
     "en": ("Contact the manager", "Send an enquiry", "Services", "Common questions"),
@@ -127,6 +138,8 @@ def language_menu(lang, route, languages=LANGS):
 
 
 def language_assets(soup, lang, route, languages=LANGS):
+    if lang in catalogue.LOCALES and not soup.select_one('link[href^="/css/capabilities.css"]'):
+        soup.head.append(tag(soup, "link", rel="stylesheet", href="/css/capabilities.css?v=20261215"))
     for old in soup.select('.language-menu, script[src^="/js/language.js"], script[src^="/js/privacy.js"], link[href^="/css/privacy.css"], link[href^="/assets/fonts/legacy.css"], link[href^="/css/language.css"], link[href="/assets/fonts/georgian.css"], link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]'):
         old.decompose()
     menu = language_menu(lang, route, languages)
@@ -138,7 +151,15 @@ def language_assets(soup, lang, route, languages=LANGS):
         if header:
             header.append(menu)
     soup.head.insert(0, tag(soup, "script", src="/js/language.js?v=seo20261213"))
-    soup.head.insert(0, tag(soup, "script", src="/js/privacy.js?v=20261127"))
+    soup.head.insert(0, tag(soup, "script", src="/js/privacy.js?v=20261215"))
+    if FUNNEL_ENDPOINT:
+        endpoint = urlsplit(FUNNEL_ENDPOINT)
+        if (endpoint.scheme != "https" or endpoint.path != "/funnel" or endpoint.query or endpoint.fragment
+                or not endpoint.hostname or not endpoint.hostname.endswith(".blackstackstudio.com")
+                or endpoint.username or endpoint.password or endpoint.port):
+            raise ValueError("The funnel collector must use /funnel on an HTTPS subdomain of blackstackstudio.com")
+        soup.head.insert(0, tag(soup, "meta", name="blackstack-funnel", content=FUNNEL_ENDPOINT))
+        soup.head.append(tag(soup, "script", src="/js/funnel.js?v=20261215", defer=""))
     soup.head.append(tag(soup, "link", rel="stylesheet", href="/css/privacy.css?v=20261127b"))
     if not soup.select_one('link[href^="/assets/fonts/legacy.css"]'):
         soup.head.append(tag(soup, "link", rel="stylesheet", href="/assets/fonts/legacy.css?v=20261127"))
@@ -161,6 +182,8 @@ def language_assets(soup, lang, route, languages=LANGS):
             script['src'] = path + '?v=privacy20261127'
         if path in {'/js/site.js', '/js/i18n.js', '/js/i18n-ka.js'}:
             script['src'] = path + '?v=seo20261213b'
+        if path == '/js/site.js':
+            script['src'] = path + '?v=seo20261215'
     for link in soup.select('link[href]'):
         if link["href"].split("?")[0] == "/css/spiral-integration.css":
             link["href"] = "/css/spiral-integration.css?v=spiral20261119"
@@ -174,7 +197,7 @@ def language_assets(soup, lang, route, languages=LANGS):
             for attribute in ('data-i18n', 'data-i18n-attr'):
                 link.attrs.pop(attribute, None)
             continue
-        if href.startswith(("/design/", "/montage/", "/services/")):
+        if href.startswith(("/design/", "/montage/", "/services/")) or href in ("/industries/", "/cases/", "/tenders/"):
             link["href"] = localized_route(lang, href)
         elif href == "/" or href.startswith("/#"):
             link["href"] = localized_route(lang, href)
@@ -236,6 +259,9 @@ def portfolio_page(lang, route, source):
     }
     for link in soup.select('a[data-bot-link]'):
         link["href"] = f'https://t.me/blackstackstudio_bot?start=web_{lang}_{"video" if video else "design"}_{link["data-bot-link"]}'
+    capabilities = catalogue.capability_section(lang, "montage" if video else "design")
+    if capabilities:
+        soup.main.append(soup_of(capabilities).section)
     path = localized_route(lang, route)
     alternates = {**{code: localized_route(code, route) for code in LANGS}, "x-default": route}
     metadata(soup, lang, path, titles[lang][int(video)], descriptions[lang][int(video)], alternates)
@@ -353,7 +379,8 @@ def home_services(lang):
         groups.append(f'<div class="home-services__group"><div><h3><a href="{url}">{escape(title)}</a></h3>'
                       f'<p>{escape(body)}</p></div>{links}</div>')
     return soup_of(f'<section class="section home-services" id="services"><div class="section__header">'
-                   f'<h2 class="section__title">{escape(label)}</h2></div><div>{"".join(groups)}</div></section>').section
+                   f'<h2 class="section__title">{escape(label)}</h2></div>{catalogue.navigation(lang)}'
+                   f'<div>{"".join(groups)}</div></section>').section
 
 
 def home(lang):
@@ -386,7 +413,10 @@ def home(lang):
             link.string = item['title']; entry.append(link)
             status = tag(soup, 'span'); status.string = statuses[0 if item['status']=='концепт' else 1 if item['status']=='под ключ' else 2]
             entry.append(status); listing.append(entry)
-        gallery.append(listing); projects.append(gallery)
+        gallery.append(listing)
+        if lang in catalogue.LOCALES:
+            gallery.append(soup_of(catalogue.link("/cases/", catalogue.NAV["cases"][lang])).a)
+        projects.append(gallery)
         soup.head.append(tag(soup, 'link', rel='stylesheet', href='/css/seo-fallback.css?v=20261127'))
     for el in soup.select(".now__val"):
         if el.get_text() == "1ч":
@@ -470,6 +500,7 @@ def commercial_page(lang, page):
     content = page[lang]
     ui = COPY[lang]
     direct, bot, _, faq_label = COMMERCIAL[lang]
+    project_label, scenario_label, message_label = CASE_LABELS[lang]
     languages = published_languages(page)
     slug = page["slug"]
     route = path_for("ru", slug)
@@ -482,6 +513,8 @@ def commercial_page(lang, page):
     def section(title, text):
         return f'<section><h2>{escape(title)}</h2><p>{escape(text)}</p></section>'
 
+    bot = content.get("cta", bot)
+
     def actions(position):
         origin = f'{slug}_{position}' if "parent" in page else position
         bot_url = f'https://t.me/blackstackstudio_bot?start=web_{lang}_{group}_{origin}'
@@ -489,21 +522,38 @@ def commercial_page(lang, page):
                 f'data-bot-position="{origin}" href="{bot_url}">{escape(bot)} ↗</a>')
 
     primary = actions("hero")
+    if "cta" in content:
+        primary = (f'<div class="service-actions">{primary}'
+                   f'<a data-tg-link href="{MANAGER}">{message_label}</a></div>')
     points = "".join(f"<li>{escape(point)}</li>" for point in content["scope"])
     sections = f'<section><h2>{ui["scope"]}</h2><ul>{points}</ul></section>'
+    if content.get("scenario"):
+        sections = section(scenario_label, content["scenario"]) + sections
     sections += "".join(section(ui[key], content[key]) for key in ("delivery", "estimate", "proof") if content.get(key))
+    sections += catalogue.capability_section(lang, slug)
+    if "case" in page:
+        project = CASES[page["case"]][lang]
+        project_url = localized_route(lang, f'/cases/{page["case"]}/')
+        sections += (f'<section><h2>{project_label}</h2>'
+                     f'<a href="{project_url}">{escape(project["title"])}</a></section>')
     if content.get("faq"):
         answers = "".join(f'<div><h3>{escape(q)}</h3><p>{escape(a)}</p></div>' for q, a in content["faq"])
         sections += f'<section class="service-faq"><h2>{escape(faq_label)}</h2>{answers}</section>'
     related = [item for item in LANDINGS if item["parent"] == group and item != page and lang in item]
+    related += [item for item in LANDINGS
+                if item["slug"] in page.get("related_services", ()) and lang in item and item not in related]
     related += [item for item in SERVICES if item != page]
     links = "".join(linked_item(path_for("ru", item["slug"]), item[lang]["title"]) for item in related)
     links += linked_item("/design/", ui["design"])
+    if slug == "telegram-bots" and lang in catalogue.LOCALES:
+        label = catalogue.COPY[lang]["demos"]
+        demo_path = localized_route(lang, "/cases/") + "#telegram-demos"
+        sections += f'<section><h2>{label}</h2>{catalogue.link(demo_path, label)}</section>'
     contact = actions("contact")
     soup = soup_of(f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808"><link rel="icon" href="/assets/logo.png" type="image/png">
-<link rel="stylesheet" href="/css/services.css?v=20261213b"></head><body>
+<link rel="stylesheet" href="/css/services.css?v=20261215"></head><body>
 <header class="service-nav"><a class="brand" href="{path_for(lang)}">BlackStack Studio</a>
 <a class="service-nav__services" href="{path_for(lang)}#services">{ui["services"]}</a><nav aria-label="Language"></nav></header>
 <main><nav class="breadcrumb" aria-label="{ui["services"]}"><a href="{path_for(lang)}">{ui["home"]}</a> / {parent_link}</nav>
@@ -513,7 +563,7 @@ def commercial_page(lang, page):
 <section class="contact"><h2>{ui["contact"]}</h2><p>{ui["note"]}</p>{contact}
 <div class="service-contact-links"><a data-tg-link href="{MANAGER}">{escape(direct)}</a>
 <a href="mailto:blackstackst@gmail.com">blackstackst@gmail.com</a></div></section></main>
-<footer><a href="{path_for(lang)}">BlackStack Studio</a></footer>
+<footer><a href="{path_for(lang)}">BlackStack Studio</a>{catalogue.navigation(lang)}</footer>
 <script defer src="/js/site.js"></script></body></html>""")
     metadata(soup, lang, path, content["title"] + " | BlackStack Studio", content["description"],
              alternatives(route, languages), content)
@@ -522,10 +572,69 @@ def commercial_page(lang, page):
     return path
 
 
+
+def case_page(lang, slug, project):
+    route = f"/cases/{slug}/"
+    path = localized_route(lang, route)
+    languages = tuple(project)
+    content = project[lang]
+    title = escape(content["title"])
+    ui = COPY[lang]
+    contact = COMMERCIAL[lang][1]
+    paragraphs = "".join(f'<section><h2>{escape(heading)}</h2><p>{escape(body)}</p></section>'
+                         for heading, body in content["sections"])
+    links = "".join(linked_item(path_for("ru", service["slug"]), service[lang]["title"])
+                    for service in LANDINGS if service["slug"] in ("telegram-bots", "lead-automation", "corporate-websites"))
+    payload = f"web_{lang}_automation-ai_{slug}_contact"
+    soup = soup_of(f'''<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/assets/logo.png"><link rel="stylesheet" href="/css/services.css?v=20261215"></head>
+<body><header class="service-nav"><a class="brand" href="/">BlackStack Studio</a><nav aria-label="Language"></nav></header>
+<main><nav class="breadcrumb" aria-label="{ui["services"]}"><a href="/"> {ui["home"]}</a></nav>
+<h1>{title}</h1><p class="intro">{escape(content["intro"])}</p>{paragraphs}
+<section><h2>{ui["related"]}</h2><ul>{links}</ul></section>
+<section class="contact"><h2>{ui["contact"]}</h2>
+<a class="cta" data-bot-link="contact" data-bot-route="automation-ai" data-bot-position="{slug}_contact"
+href="https://t.me/blackstackstudio_bot?start={payload}">{contact} ↗</a>
+<div class="service-contact-links"><a data-tg-link href="{MANAGER}">{CASE_LABELS[lang][2]}</a>
+<a href="mailto:blackstackst@gmail.com">blackstackst@gmail.com</a></div></section></main>
+<footer><a href="/">BlackStack Studio</a></footer><script defer src="/js/site.js"></script></body></html>''')
+    metadata(soup, lang, path, content["title"] + " | BlackStack Studio", content["description"], alternatives(route, languages))
+    language_assets(soup, lang, route, languages)
+    write(path.lstrip("/") + "index.html", str(soup))
+    return path
+
+
+
+def public_directory(lang, slug):
+    names = {item["slug"]: item[lang]["title"] for item in [*SERVICES, *LANDINGS] if lang in item}
+    names.update(zip(("design", "montage"), catalogue.SHOWCASE[lang]))
+    if slug == "services":
+        body = catalogue.catalogue_body(lang, names)
+    elif slug == "industries":
+        body = catalogue.industries_body(lang, names)
+    elif slug == "cases":
+        body = catalogue.case_directory_body(lang)
+    else:
+        body = catalogue.tender_body(lang)
+    title, description, intro = catalogue.COPY[lang][slug]
+    route = f"/{slug}/"
+    path = localized_route(lang, route)
+    soup = soup_of(catalogue.directory_markup(lang, slug, title, intro, body, MANAGER))
+    metadata(soup, lang, path, title + " | BlackStack Studio", description, alternatives(route, catalogue.LOCALES))
+    language_assets(soup, lang, route, catalogue.LOCALES)
+    write(path.lstrip("/") + "index.html", str(soup))
+    return path
+
+
 def legal_page(lang, kind):
     ui, document = LEGAL[lang], LEGAL[lang][kind]
     path = localized_route(lang, '/' + kind + '.html')
-    sections = ''.join('<section><h2>' + escape(section[0]) + '</h2>' + ''.join('<p>' + escape(p) + '</p>' for p in section[1:]) + '</section>' for section in document['sections'])
+    policy_sections = document['sections']
+    if FUNNEL_ENDPOINT and kind == 'cookies':
+        measurement = json.loads((ROOT / 'seo/funnel-policy.json').read_text(encoding='utf-8'))
+        policy_sections = [*policy_sections, measurement[lang]]
+    sections = ''.join('<section><h2>' + escape(section[0]) + '</h2>' + ''.join('<p>' + escape(p) + '</p>' for p in section[1:]) + '</section>' for section in policy_sections)
     links = ''.join(f'<a href="/{name}.html">{escape(LEGAL_LABELS[lang][index])}</a>' for index, name in enumerate(('privacy', 'cookies', 'terms')))
     operator = LEGAL['operator']
     details = ''
@@ -555,6 +664,12 @@ def main():
         for service in [*SERVICES, *LANDINGS]:
             if lang in service:
                 paths.append(commercial_page(lang, service))
+    for lang in catalogue.LOCALES:
+        for slug in catalogue.NAV:
+            paths.append(public_directory(lang, slug))
+    for slug, project in CASES.items():
+        for lang in project:
+            paths.append(case_page(lang, slug, project))
     for route in ("/design/", "/montage/"):
         template_path = ROOT / ("seo/" + route.strip("/") + ".html")
         source = template_path.read_text(encoding="utf-8")
