@@ -6,3 +6,9 @@
 .capabilities dt, .industry-grid h3 { font-weight: 650; font-size: 1.05rem; margin: 0; }
 .capabilities dd, .industry-grid p { margin: .35rem 0 0; }
 .home-services .catalogue-nav { margin: 1rem 0 2rem; }
+
+.work-index { margin-block: 3rem; padding-block: 1rem; border-block: 1px solid currentColor; text-align: start; }
+.work-index summary { cursor: pointer; font-size: 1.15rem; font-weight: 650; padding: .5rem 0; }
+.work-index ul { columns: 2 19rem; }
+.work-index li { break-inside: avoid; margin-block: .65rem; }
+.work-index-category { display: block; font-size: .9rem; }

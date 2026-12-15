@@ -142,6 +142,7 @@ const VIDEO_WORKS = [
     },
     {
         "id": "anastasia-reels-1",
+        "title": "Ролик anastasia-reels-1",
         "src": "/video/media/web/anastasia-reels-1.mp4",
         "preview": "/video/media/previews/anastasia-reels-1.mp4",
         "poster": "/video/media/posters/anastasia-reels-1.jpg",
@@ -156,6 +157,7 @@ const VIDEO_WORKS = [
     },
     {
         "id": "img-8931",
+        "title": "Ролик img-8931",
         "src": "/video/media/web/img-8931.mp4",
         "preview": "/video/media/previews/img-8931.mp4",
         "poster": "/video/media/posters/img-8931.jpg",
@@ -184,6 +186,7 @@ const VIDEO_WORKS = [
     },
     {
         "id": "itog",
+        "title": "Ролик itog",
         "src": "/video/media/web/itog.mp4",
         "preview": "/video/media/previews/itog.mp4",
         "poster": "/video/media/posters/itog.jpg",

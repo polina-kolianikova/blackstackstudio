@@ -139,8 +139,8 @@ def case_directory_body(lang):
     labels = COPY[lang]
     portfolio = [
         link("/cases/website-enquiry-bot/", labels["case"]),
-        link("/design/", SHOWCASE[lang][0]),
-        link("/montage/", SHOWCASE[lang][1]),
+        link("/design/#work-index", SHOWCASE[lang][0]),
+        link("/montage/#work-index", SHOWCASE[lang][1]),
     ]
     links = "".join(f'<li>{entry}</li>' for entry in portfolio)
     demos = "".join(f'<li>{link(item["url"], item[lang])}<p>{escape(item["formats"][lang])}</p></li>'

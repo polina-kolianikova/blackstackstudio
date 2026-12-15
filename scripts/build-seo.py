@@ -232,6 +232,46 @@ def translate_page(soup, lang):
                 element[attr] = PAGE_COPY[lang][element[attr]]
 
 
+
+
+def portfolio_index(lang, video):
+    labels = {
+        "ru": ("Список работ по дизайну", "Список видео и анимации"),
+        "en": ("Design work index", "Video and animation index"),
+        "uk": ("Список дизайн-робіт", "Список відео й анімації"),
+        "ka": ("დიზაინის ნამუშევრების სია", "ვიდეოსა და ანიმაციის სია"),
+    }
+    if video:
+        categories, works = VIDEO_INVENTORY
+        names = {item["id"]: VIDEO_I18N[lang].get(item["labelKey"], "") for item in categories}
+    else:
+        categories, works = DESIGN_INVENTORY
+        names = {item["id"]: PAGE_COPY[lang].get(item["label"], item["label"]) for item in categories}
+    rows = []
+    for item in sorted(works, key=lambda work: work["order"]):
+        title = item.get("title")
+        if not title:
+            continue
+        category = ", ".join(names[key] for key in item["categories"] if names.get(key))
+        extra = f' <span class="work-index-category">{escape(category)}</span>' if category else ""
+        rows.append(f'<li><span data-project-title>{escape(title)}</span>{extra}</li>')
+    return soup_of(f'<details class="work-index" id="work-index"><summary>{labels[lang][int(video)]}</summary>'
+                   f'<ul>{"".join(rows)}</ul></details>').details
+
+DESIGN_INVENTORY = json.loads(subprocess.check_output(
+    ["node", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "--input-type=module", "-e",
+     "import {CATEGORIES, WORKS} from './portfolio/works.js'; "
+     "process.stdout.write(JSON.stringify([CATEGORIES, WORKS]));"],
+    cwd=ROOT, encoding="utf-8",
+))
+VIDEO_INVENTORY = json.loads(subprocess.check_output(
+    ["node", "-e", r"""const fs = require('node:fs'), vm = require('node:vm');
+    const source = fs.readFileSync('js/video-works.js', 'utf8');
+    process.stdout.write(JSON.stringify(vm.runInNewContext(source + ';[VIDEO_CATEGORIES, VIDEO_WORKS]')));"""],
+    cwd=ROOT, encoding="utf-8",
+))
+
+
 def portfolio_page(lang, route, source):
     soup = soup_of(source)
     soup.html["lang"] = lang
@@ -259,6 +299,9 @@ def portfolio_page(lang, route, source):
     }
     for link in soup.select('a[data-bot-link]'):
         link["href"] = f'https://t.me/blackstackstudio_bot?start=web_{lang}_{"video" if video else "design"}_{link["data-bot-link"]}'
+    soup.main.append(portfolio_index(lang, video))
+    if lang not in catalogue.LOCALES:
+        soup.head.append(tag(soup, "link", rel="stylesheet", href="/css/capabilities.css?v=20261215"))
     capabilities = catalogue.capability_section(lang, "montage" if video else "design")
     if capabilities:
         soup.main.append(soup_of(capabilities).section)

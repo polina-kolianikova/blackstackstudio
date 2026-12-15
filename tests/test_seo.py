@@ -134,6 +134,12 @@ class SeoTests(unittest.TestCase):
             demo_links = case_directory.select('#telegram-demos a[href^="https://t.me/"]')
             self.assertEqual(len(demo_links), 10)
 
+    def test_portfolios_have_static_work_titles(self):
+        for prefix in ("", "/en", "/uk", "/ka"):
+            for route, count in (("design", 106), ("montage", 57)):
+                page = self.pages[f"{ORIGIN}{prefix}/{route}/"]
+                self.assertEqual(len(page.select("#work-index li [data-project-title]")), count)
+
     def test_template_is_not_indexable(self):
         for name in ("cases/template.html", "bs-admin/index.html"):
             page = BeautifulSoup((ROOT / name).read_text(encoding="utf-8"), "html.parser")
