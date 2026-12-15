@@ -53,9 +53,9 @@ class FunnelTests(unittest.TestCase):
 
     def test_public_measurement_uses_the_studio_collector(self):
         endpoint = "https://91.99.95.9/funnel"
-        for path in ("index.html", "en/services/telegram-bots/index.html", "uk/cookies.html", "ka/index.html"):
+        for path in ("index.html", "en/services/telegram-bots/index.html", "uk/cookies.html", "ka/index.html", "instagram/index.html"):
             page = BeautifulSoup((ROOT / path).read_text(encoding="utf-8"), "html.parser")
-            self.assertEqual(page.select_one('meta[name="blackstack-funnel"]')["content"], endpoint)
+            self.assertEqual([tag["content"] for tag in page.select('meta[name="blackstack-funnel"]')], [endpoint])
             self.assertEqual(len(page.select('script[src^="/js/funnel.js"]')), 1)
 
 

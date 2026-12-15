@@ -139,6 +139,8 @@ def language_menu(lang, route, languages=LANGS):
 
 
 def language_assets(soup, lang, route, languages=LANGS):
+    for old in soup.select('meta[name="blackstack-funnel"], script[src^="/js/funnel.js"]'):
+        old.decompose()
     for old in soup.select('.language-menu, script[src^="/js/language.js"], script[src^="/js/privacy.js"], link[href^="/css/privacy.css"], link[href^="/assets/fonts/legacy.css"], link[href^="/css/language.css"], link[href="/assets/fonts/georgian.css"], link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]'):
         old.decompose()
     menu = language_menu(lang, route, languages)
@@ -648,6 +650,8 @@ def main():
         for kind in ('privacy', 'cookies', 'terms'):
             paths.append(legal_page(lang, kind))
     instagram = soup_of((ROOT / 'instagram/index.html').read_text(encoding='utf-8'))
+    for obsolete in instagram.select('link[href^="/css/capabilities.css"]'):
+        obsolete.decompose()
     language_assets(instagram, 'ru', '/')
     for link in instagram.select('[data-bot-link]'):
         link['href'] = 'https://t.me/blackstackstudio_bot?start=web_ru_home_contact'
