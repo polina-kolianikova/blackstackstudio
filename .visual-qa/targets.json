@@ -1,19 +1,12 @@
 {
   "targets": [
     {
-      "name": "published-home",
+      "name": "published-recheck",
       "ref": "live",
       "origin": "https://blackstackstudio.com",
       "strict": true,
-      "scope": "home",
-      "consent": true
-    },
-    {
-      "name": "published-sitemap",
-      "ref": "live",
-      "origin": "https://blackstackstudio.com",
-      "strict": true,
-      "scope": "sitemap"
+      "scope": "probe",
+      "consent": false
     }
   ]
 }
