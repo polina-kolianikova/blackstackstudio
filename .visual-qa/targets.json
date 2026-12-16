@@ -2,8 +2,8 @@
   "targets": [
     {
       "name": "fallback-after-release",
-      "ref": "live",
-      "origin": "https://blackstackstudio.com",
+      "ref": "70e56b962471f43994b4414ed3e9a9f3b7ba6be5",
+      "origin": "http://127.0.0.1:8888",
       "strict": true,
       "scope": "fallback",
       "consent": false
