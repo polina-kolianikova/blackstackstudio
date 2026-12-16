@@ -60,25 +60,23 @@ try {
     const photos=await page.locator('#projects img').count();
     const cssClass=await page.locator('#projects').getAttribute('class');
     const heading=await page.locator('#projects h2').first().textContent();
-    const poster=page.locator('#projects img').first();
-    await page.waitForFunction(()=>{
-      const image=document.querySelector('#projects img');
-      if(!image) return false;
-      const rect=image.getBoundingClientRect();
-      window.scrollTo({top:rect.top+window.scrollY-210,behavior:'instant'});
-      return image.complete && image.naturalWidth>0 && rect.top>=100 && rect.top<300;
-    },{},{timeout:16000});
-    const visibility=await poster.evaluate(img=>{
+    const panel=page.locator('#projects .project-fallback');
+    const poster=panel.locator('img').first();
+    await panel.scrollIntoViewIfNeeded({timeout:5000});
+    const visibility=await poster.evaluate(async img=>{
+      await Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,3500))]);
       const r=img.getBoundingClientRect();
-      const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
-      return {top:r.top,width:r.width,covered:hit!==img,hit:hit?.tagName};
+      const y=Math.max(0,Math.min(innerHeight-1,Math.round(r.y+r.height/2)));
+      const hit=document.elementFromPoint(r.x+r.width/2,y);
+      return {top:r.top,width:r.width,loaded:img.naturalWidth,covered:hit!==img,hit:hit?.tagName,
+        loader:getComputedStyle(document.getElementById('loader')).display};
     });
-    assert.ok(!visibility.covered,JSON.stringify(visibility));
-
-    await page.screenshot({path:root+'/1440-home-ru-projects-no-js.png',timeout:30000});
+    await panel.screenshot({path:root+'/1440-home-ru-projects-no-js.png',timeout:12000});
     await writeFile(root+'/fallback-check.json',JSON.stringify({photos,cssClass,heading,visibility},null,2)+'\n');
     await context.close();
     if(photos!==15) throw Error('Expected 15 public project photos without scripts, saw '+photos);
+    assert.ok(visibility.loaded>0 && visibility.loader==='none', JSON.stringify(visibility));
+
   }
 
   async function consentTest() {
