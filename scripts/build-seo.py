@@ -19,6 +19,10 @@ LOCALES = {"ru": "ru_RU", "en": "en_US", "uk": "uk_UA", "ka": "ka_GE"}
 SERVICES = json.loads((ROOT / "seo/services.json").read_text(encoding="utf-8"))
 FOCUSED_SERVICES = json.loads((ROOT / "seo/landing-pages.json").read_text(encoding="utf-8"))
 LANDINGS = FOCUSED_SERVICES + catalogue.OFFERS
+WEBSITE_GUIDES = {
+    "website-for-business": "Как сделать сайт для бизнеса с нуля",
+    "choose-web-developer": "Как выбрать разработчика сайта",
+}
 FUNNEL_ENDPOINT = json.loads((ROOT / "seo/funnel.json").read_text(encoding="utf-8"))["endpoint"]
 CATALOGUE = json.loads((ROOT / "seo/catalogue.json").read_text(encoding="utf-8"))
 MANAGER = "https://t.me/blackstack_manager2"
@@ -532,6 +536,14 @@ def commercial_page(lang, page):
     primary = actions("hero")
     points = "".join(f"<li>{escape(point)}</li>" for point in content["scope"])
     sections = f'<section><h2>{ui["scope"]}</h2><ul>{points}</ul></section>'
+    formats = content.get("formats", ())
+    if formats:
+        titles = {item["slug"]: item[lang]["title"] for item in [*SERVICES, *LANDINGS] if lang in item}
+        choices = "".join(
+            f'<li><a href="{path_for(lang, target)}">{escape(titles[target])}</a>'
+            f'<br>{escape(detail)}</li>' for target, detail in formats
+        )
+        sections = f'<section><h2>Что можно заказать</h2><ul>{choices}</ul></section>'
     if content.get("scenario"):
         sections = section(scenario_label, content["scenario"]) + sections
     sections += "".join(section(ui[key], content[key]) for key in ("delivery", "estimate", "proof") if content.get(key))
@@ -543,7 +555,11 @@ def commercial_page(lang, page):
     related += [item for item in LANDINGS
                 if item["slug"] in page.get("related_services", ()) and lang in item and item not in related]
     related += [item for item in SERVICES if item != page]
-    links = "".join(linked_item(path_for("ru", item["slug"]), item[lang]["title"]) for item in related)
+    linked_formats = {target for target, _ in formats}
+    links = "".join(linked_item(path_for("ru", item["slug"]), item[lang]["title"])
+                    for item in related if item["slug"] not in linked_formats)
+    if lang == "ru" and slug == "web-development":
+        sections += website_guide_links()
     links += linked_item("/design/", ui["design"])
     contact = actions("contact")
     soup = soup_of(f"""<!doctype html>
@@ -573,11 +589,39 @@ def commercial_page(lang, page):
 
 
 
+def website_guide_links():
+    links = "".join(linked_item(f"/guides/{slug}/", label) for slug, label in WEBSITE_GUIDES.items())
+    return f'<section><h2>Подготовка к разработке сайта</h2><ul>{links}</ul></section>'
+
+
+def guide_page(slug):
+    path = f"/guides/{slug}/"
+    source = soup_of((ROOT / f"seo/guides/{slug}.html").read_text(encoding="utf-8"))
+    title = source.title.get_text(strip=True)
+    description = source.select_one('meta[name="description"]')["content"]
+    updated = date.fromisoformat(source.select_one('meta[name="lastmod"]')["content"]).isoformat()
+    soup = soup_of(f"""<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808"><link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="stylesheet" href="/css/services.css?v=20261215"></head><body>
+<header class="service-nav"><a class="brand" href="/">BlackStack Studio</a>
+<a class="service-nav__services" href="/services/web-development/">Разработка сайтов</a></header>
+<main>{source.article}</main>
+<footer><a href="/">BlackStack Studio</a><a href="/services/">Все услуги</a></footer>
+<script defer src="/js/site.js"></script></body></html>""")
+    metadata(soup, "ru", path, title + " | BlackStack Studio", description)
+    language_assets(soup, "ru", path, ("ru",))
+    write(path.lstrip("/") + "index.html", str(soup))
+    return path, updated
+
+
 def public_directory(lang, slug):
     names = {item["slug"]: item[lang]["title"] for item in [*SERVICES, *LANDINGS] if lang in item}
     names.update(zip(("design", "montage"), catalogue.SHOWCASE[lang]))
     if slug == "services":
         body = catalogue.catalogue_body(lang, names)
+        if lang == "ru":
+            body += website_guide_links()
     elif slug == "industries":
         body = catalogue.industries_body(lang, names)
     else:
@@ -636,6 +680,10 @@ def main():
     for lang in catalogue.LOCALES:
         for slug in catalogue.NAV:
             paths.append(public_directory(lang, slug))
+    for slug in WEBSITE_GUIDES:
+        path, updated = guide_page(slug)
+        paths.append(path)
+        last_modified[path] = updated
     for lang in catalogue.LOCALES:
         home_path = path_for(lang)
         for retired in ("/cases/", "/cases/website-enquiry-bot/"):

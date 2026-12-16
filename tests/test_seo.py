@@ -25,7 +25,7 @@ class SeoTests(unittest.TestCase):
         cls.pages = {url: BeautifulSoup(file_for(url).read_text(encoding="utf-8"), "html.parser") for url in cls.urls}
 
     def test_sitemap_and_robots(self):
-        self.assertEqual(len(self.urls), 66)
+        self.assertEqual(len(self.urls), 68)
         self.assertFalse(any("/cases/" in url for url in self.urls))
         self.assertEqual(len(set(self.urls)), len(self.urls))
         self.assertIn("Sitemap: " + ORIGIN + "/sitemap.xml", (ROOT / "robots.txt").read_text())
@@ -132,6 +132,19 @@ class SeoTests(unittest.TestCase):
                     self.assertIsNotNone(self.pages[ORIGIN + url].find(id=item["id"]))
             for item in industries:
                 self.assertIsNotNone(industry_page.find(id=item["id"]))
+    def test_guides_are_discoverable_from_commercial_pages(self):
+        hub = "/services/web-development/"
+        for slug in ("website-for-business", "choose-web-developer"):
+            route = f"/guides/{slug}/"
+            with self.subTest(route=route):
+                guide = self.pages[ORIGIN + route]
+                self.assertEqual(guide.html["lang"], "ru")
+                self.assertIsNotNone(guide.select_one("main article > h1"))
+                self.assertFalse(guide.select("link[hreflang]"))
+                self.assertIsNotNone(guide.select_one(f'main a[href="{hub}"]'))
+                for entry in (hub, "/services/"):
+                    self.assertIsNotNone(self.pages[ORIGIN + entry].select_one(f'main a[href="{route}"]'))
+
     def test_template_is_not_indexable(self):
         for name in ("cases/template.html", "bs-admin/index.html"):
             page = BeautifulSoup((ROOT / name).read_text(encoding="utf-8"), "html.parser")
@@ -141,9 +154,14 @@ class SeoTests(unittest.TestCase):
         for url, page in self.pages.items():
             with self.subTest(url=url):
                 menus = page.select('.language-menu')
+                supported = {link["hreflang"] for link in page.select("link[hreflang]")} - {"x-default"}
+                if urlsplit(url).path.startswith("/guides/"):
+                    self.assertFalse(supported)
+                    self.assertFalse(menus)
+                    continue
+                self.assertTrue(supported)
                 self.assertEqual(len(menus), 1)
                 links = menus[0].select('a[data-language]')
-                supported = {link["hreflang"] for link in page.select("link[hreflang]")} - {"x-default"}
                 self.assertEqual({link["data-language"] for link in links}, supported)
                 self.assertEqual(len(menus[0].select('a[aria-current="page"]')), 1)
                 alternates = {link['hreflang']: link['href'] for link in page.select('link[hreflang]')}

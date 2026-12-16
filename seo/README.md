@@ -17,7 +17,7 @@ node --check js/i18n.js
 python -m http.server 8876 --bind 127.0.0.1
 ```
 
-The build writes 66 sitemap URLs: four homes, twelve primary service pages, twenty-four focused service pages, six directories, eight original design/video pages and twelve legal pages. The catalogue is available in Russian and English. Former standalone case routes lead to the original selected-work section. Use `seo/capabilities.json`, `seo/industries.json` and `seo/new-offers.json` to maintain service content. The website counter is opt-in. The team’s private report is linked from `/bs-admin/`.
+The build writes 68 sitemap URLs: four homes, twelve primary service pages, twenty-four focused service pages, six directories, two Russian guides, eight original design/video pages and twelve legal pages. Edit the guide content and its last-updated date in `seo/guides/`. The catalogue is available in Russian and English. Former standalone case routes lead to the original selected-work section. Use `seo/capabilities.json`, `seo/industries.json` and `seo/new-offers.json` to maintain service content. The website counter is opt-in. The team’s private report is linked from `/bs-admin/`.
 
 The site uses Organization, WebSite and WebPage structured data. Service pages additionally describe the visible service and breadcrumbs. No ratings, prices or office locations are invented. Social cards use the existing 640 by 640 studio logo because the old `/assets/og.png` URL does not exist.
 
