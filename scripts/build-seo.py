@@ -2,6 +2,7 @@
 import json
 import re
 import subprocess
+from datetime import date
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -560,7 +561,8 @@ def commercial_page(lang, page):
 <a href="mailto:blackstackst@gmail.com">blackstackst@gmail.com</a></div></section></main>
 <footer><a href="{path_for(lang)}">BlackStack Studio</a>{catalogue.navigation(lang)}</footer>
 <script defer src="/js/site.js"></script></body></html>""")
-    metadata(soup, lang, path, content["title"] + " | BlackStack Studio", content["description"],
+    search_title = content.get("search_title", content["title"])
+    metadata(soup, lang, path, search_title + " | BlackStack Studio", content["description"],
              alternatives(route, languages), content)
     language_assets(soup, lang, route, languages)
     if lang in catalogue.LOCALES:
@@ -621,12 +623,16 @@ def main():
     write("js/i18n-ka.js", "window.BlackStackGeorgian = " + json.dumps(I18N["ka"], ensure_ascii=False) + ";")
     write("js/page-copy.js", "window.BlackStackPages = " + json.dumps(PAGE_COPY, ensure_ascii=False) + ";")
     paths = []
+    last_modified = {}
     for lang in LANGS:
         home(lang)
         paths.append(path_for(lang))
         for service in [*SERVICES, *LANDINGS]:
             if lang in service:
-                paths.append(commercial_page(lang, service))
+                path = commercial_page(lang, service)
+                paths.append(path)
+                if "lastmod" in service[lang]:
+                    last_modified[path] = date.fromisoformat(service[lang]["lastmod"]).isoformat()
     for lang in catalogue.LOCALES:
         for slug in catalogue.NAV:
             paths.append(public_directory(lang, slug))
@@ -664,7 +670,10 @@ def main():
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     urlset = ET.Element(ns + "urlset")
     for path in paths:
-        ET.SubElement(ET.SubElement(urlset, ns + "url"), ns + "loc").text = ORIGIN + path
+        url = ET.SubElement(urlset, ns + "url")
+        ET.SubElement(url, ns + "loc").text = ORIGIN + path
+        if path in last_modified:
+            ET.SubElement(url, ns + "lastmod").text = last_modified[path]
     ET.indent(urlset)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(urlset, encoding="unicode"))
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: " + ORIGIN + "/sitemap.xml")
