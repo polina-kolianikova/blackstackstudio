@@ -38,14 +38,14 @@ try {
   for (const path of routes.filter(path=>homes.has(path))) tasks.push([path,390,true]);
   const homeTasks = tasks.filter(([path])=>homes.has(path));
   if (process.env.QA_SCOPE==='probe') await capture('/',1440,false);
-  else if (process.env.QA_SCOPE!=='sitemap') for (const task of homeTasks) await capture(...task);
-  const inside = ['home','probe'].includes(process.env.QA_SCOPE) ? [] : tasks.filter(([path])=>!homes.has(path));
+  else if (!['sitemap','fallback'].includes(process.env.QA_SCOPE)) for (const task of homeTasks) await capture(...task);
+  const inside = ['home','probe','fallback'].includes(process.env.QA_SCOPE) ? [] : tasks.filter(([path])=>!homes.has(path));
   await Promise.all(Array.from({length:4}, async()=> {
     while (inside.length) {const task=inside.shift(); await capture(...task);}
   }));
   console.log(JSON.stringify({checks:out.length, errors:out.filter(check=>check.errors.length).length,
     host:origin.hostname, homes:out.filter(check=>homes.has(check.path)).map(check=>({path:check.path,width:check.width,reduced:check.reduced, state:check.state, errors:check.errors}))},null,2));
-  if (['home','probe'].includes(process.env.QA_SCOPE)) await fallbackTest();
+  if (['home','probe','fallback'].includes(process.env.QA_SCOPE)) await fallbackTest();
   if (process.env.VERIFY_CONSENT==='true') await consentTest();
   if (process.env.STRICT_MODE==='true') {
     const problems=out.filter(check=>check.errors.length);
@@ -60,11 +60,23 @@ try {
     const photos=await page.locator('#projects img').count();
     const cssClass=await page.locator('#projects').getAttribute('class');
     const heading=await page.locator('#projects h2').first().textContent();
-    await page.locator('#projects').evaluate(element=>element.scrollIntoView({block:'start',behavior:'instant'}));
-    await page.waitForFunction(()=>{const image=document.querySelector('#projects img');return image?.complete && image.naturalWidth>0;},{},{timeout:12000});
+    const poster=page.locator('#projects img').first();
+    await page.waitForFunction(()=>{
+      const image=document.querySelector('#projects img');
+      if(!image) return false;
+      const rect=image.getBoundingClientRect();
+      window.scrollTo({top:rect.top+window.scrollY-210,behavior:'instant'});
+      return image.complete && image.naturalWidth>0 && rect.top>=100 && rect.top<300;
+    },{},{timeout:16000});
+    const visibility=await poster.evaluate(img=>{
+      const r=img.getBoundingClientRect();
+      const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+      return {top:r.top,width:r.width,covered:hit!==img,hit:hit?.tagName};
+    });
+    assert.ok(!visibility.covered,JSON.stringify(visibility));
 
     await page.screenshot({path:root+'/1440-home-ru-projects-no-js.png',timeout:30000});
-    await writeFile(root+'/fallback-check.json',JSON.stringify({photos,cssClass,heading},null,2)+'\n');
+    await writeFile(root+'/fallback-check.json',JSON.stringify({photos,cssClass,heading,visibility},null,2)+'\n');
     await context.close();
     if(photos!==15) throw Error('Expected 15 public project photos without scripts, saw '+photos);
   }

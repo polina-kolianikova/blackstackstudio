@@ -1,11 +1,11 @@
 {
   "targets": [
     {
-      "name": "published-recheck",
+      "name": "fallback-after-release",
       "ref": "live",
       "origin": "https://blackstackstudio.com",
       "strict": true,
-      "scope": "probe",
+      "scope": "fallback",
       "consent": false
     }
   ]
