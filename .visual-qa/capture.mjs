@@ -18,7 +18,7 @@ await mkdir(root, { recursive:true });
 try {
   const sitemap = await fetch(new URL('/sitemap.xml', origin)).then(r => {if (!r.ok) throw Error('sitemap '+r.status); return r.text();});
   const routes = [...new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname))];
-  if (!routes.length) throw Error('Empty sitemap');
+  if (routes.length!==66) throw Error('Expected the revised 66-page sitemap, got '+routes.length);
   for (const width of widths) for (const reduced of [false, true]) {
     contexts[width + ':' + reduced] = await browser.newContext({
       viewport: { width, height:width===390 ? 844 : 900 },
@@ -44,10 +44,25 @@ try {
   }));
   console.log(JSON.stringify({checks:out.length, errors:out.filter(check=>check.errors.length).length,
     host:origin.hostname, homes:out.filter(check=>homes.has(check.path)).map(check=>({path:check.path,width:check.width,reduced:check.reduced, state:check.state, errors:check.errors}))},null,2));
+  if (process.env.QA_SCOPE==='home') await fallbackTest();
   if (process.env.VERIFY_CONSENT==='true') await consentTest();
   if (process.env.STRICT_MODE==='true') {
     const problems=out.filter(check=>check.errors.length);
     if(problems.length) process.exitCode=1;
+  }
+
+  async function fallbackTest() {
+    const context=await browser.newContext({viewport:{width:1440,height:900},javaScriptEnabled:false,locale:'ru-RU'});
+    const page=await context.newPage();
+    await context.route('**/*',route=>new URL(route.request().url()).origin===origin.origin ? route.continue() : route.abort('blockedbyclient'));
+    await page.goto(new URL('/#projects',origin).toString(),{waitUntil:'load'});
+    const photos=await page.locator('#projects img').count();
+    const cssClass=await page.locator('#projects').getAttribute('class');
+    const heading=await page.locator('#projects h2').first().textContent();
+    await page.screenshot({path:root+'/1440-home-ru-projects-no-js.png',timeout:30000});
+    await writeFile(root+'/fallback-check.json',JSON.stringify({photos,cssClass,heading},null,2)+'\n');
+    await context.close();
+    if(photos!==15) throw Error('Expected 15 public project photos without scripts, saw '+photos);
   }
 
   async function consentTest() {
@@ -115,7 +130,7 @@ try {
       check.status=response.status();
       assert.equal(check.status,200);
       await page.evaluate(()=>Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,1600))]));
-      if(homes.has(path) && path==='/') await page.screenshot({path:root+'/'+stem+'-fresh.png',timeout:14000});
+      if(homes.has(path) && path==='/') await page.screenshot({path:root+'/'+stem+'-fresh.png',timeout:30000});
       await page.evaluate(()=>window.BlackStackPrivacy?.setConsent?.({preferences:false,attribution:false, externalMedia:false,measurement:false}));
       const layout=await page.evaluate(()=>({
         htmlLang:document.documentElement.lang,
@@ -126,11 +141,19 @@ try {
         title:document.title,
       }));
       check.layout=layout;
+      if (path.endsWith('/design/')) {
+        const images = page.locator('.art-card img, .work-card img');
+        await images.first().waitFor({state:'attached',timeout:9000});
+        await page.waitForFunction(()=>Array.from(document.querySelectorAll('.art-card img, .work-card img'))
+          .some(img=>img.complete && img.naturalWidth>0), {}, {timeout:14000});
+        check.galleryLoaded=await images.evaluateAll(imgs=>imgs.filter(img=>img.complete && img.naturalWidth>0).length);
+      }
+
       if(layout.htmlLang!==lang(path)) check.errors.push('unexpected locale '+layout.htmlLang);
       if(!layout.h1) check.errors.push('missing h1');
       if(layout.width>layout.client+2) check.errors.push('horizontal overflow '+layout.width+'>'+layout.client);
       if((homes.has(path)||path.includes('/services/')) && !layout.bot) check.errors.push('missing bot links');
-      await page.screenshot({path:root+'/'+stem+'.png',timeout:14000});
+      await page.screenshot({path:root+'/'+stem+'.png',timeout:30000});
       if(!homes.has(path)) return;
       const projects=page.locator('#projects');
       await projects.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
@@ -150,30 +173,35 @@ try {
         fallbackCards:el.querySelectorAll('.project-fallback li').length,
         top:Math.round(el.getBoundingClientRect().top+scrollY), height:Math.round(el.getBoundingClientRect().height),
       }));
-      await page.screenshot({path:root+'/'+stem+'-projects.png',timeout:14000});
+      await page.screenshot({path:root+'/'+stem+'-projects.png',timeout:30000});
       if(!reduced && width===1440) {
         if(!check.state.canvas || !check.state.active) check.errors.push('desktop spiral not active');
         else {
           await page.evaluate(({top,height})=>window.scrollTo({top:top+Math.min(height*0.42,5000),behavior:'instant'}),check.state);
-          await page.waitForTimeout(1000);
+          try {
+            await page.waitForFunction(({active,progress})=>{
+              const scene=document.getElementById('projects');
+              return scene.dataset.active!==active || Math.abs(Number(scene.dataset.progress)-Number(progress))>.15;
+            },check.state,{timeout:13000});
+          } catch {}
+          await page.screenshot({path:root+'/'+stem+'-projects-advance.png',timeout:30000});
           check.after=await page.locator('#projects').evaluate(el=>({active:el.dataset.active,camera:el.dataset.camera,progress:el.dataset.progress,scroll:scrollY}));
           if(check.after.active===check.state.active && check.after.progress===check.state.progress) check.errors.push('desktop spiral did not advance during scroll');
-          await page.screenshot({path:root+'/'+stem+'-projects-advance.png',timeout:14000});
         }
       }
       if(reduced && !check.state.mobileCards) check.errors.push('reduced-motion showcase missing');
       const team=page.locator('#team');
       if(await team.count()) {
         await team.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
-        await page.screenshot({path:root+'/'+stem+'-team.png',timeout:14000});
+        await page.screenshot({path:root+'/'+stem+'-team.png',timeout:30000});
       }
       const services=page.locator('#services');
       if(await services.count()) {
         await services.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
-        await page.screenshot({path:root+'/'+stem+'-services.png',timeout:14000});
+        await page.screenshot({path:root+'/'+stem+'-services.png',timeout:30000});
       }
       await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
-      await page.screenshot({path:root+'/'+stem+'-footer.png',timeout:14000});
+      await page.screenshot({path:root+'/'+stem+'-footer.png',timeout:30000});
     } catch(error) {check.errors.push(error.message);}
     finally {
       if(check.requestedMeasurement.length) check.errors.push('measurement attempted without consent');
